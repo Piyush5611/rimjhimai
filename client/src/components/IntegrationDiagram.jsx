@@ -177,12 +177,11 @@ export default function IntegrationDiagram({
           }}
         >
           {/* Incoming Left Connector Wires */}
-          {connectors.map((connector, idx) => {
+          {connectors.map((connector) => {
             const pathD = buildIncomingPath(connector.slug);
             const isActive =
               hoveredSlug === connector.slug ||
               (selectedNode?.type === 'connector' && selectedNode.data?.slug === connector.slug);
-            const delayClass = idx % 4 === 0 ? '' : `flow-stream-cyan-delay-${idx % 4}`;
 
             return (
               <g key={connector.slug}>
@@ -193,14 +192,16 @@ export default function IntegrationDiagram({
                   strokeWidth={isActive ? 2 : 1.35}
                   style={{ transition: 'stroke 0.2s ease, stroke-width 0.2s ease' }}
                 />
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="#18B6E6"
-                  strokeWidth={isActive ? 2.4 : 2.1}
-                  strokeLinecap="round"
-                  className={`flow-stream-cyan ${delayClass}`}
-                />
+                {isActive && (
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke="#18B6E6"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    className="flow-stream-cyan"
+                  />
+                )}
               </g>
             );
           })}
@@ -399,17 +400,17 @@ export default function IntegrationDiagram({
         </span>
       </div>
 
-      {/* Tablet & Mobile Premium Vertical Flow Card */}
+      {/* Tablet & Mobile Clean 3x3 Architecture Card */}
       <div
         className="diagram-mobile"
         style={{
-          maxWidth: '580px',
-          margin: '18px auto 0',
-          background: 'linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 52%, #F3F9FF 100%)',
+          maxWidth: '540px',
+          margin: '16px auto 0',
+          background: 'linear-gradient(180deg, #F7FBFF 0%, #FFFFFF 55%, #F4F9FF 100%)',
           border: '1px solid #DCE8F8',
-          borderRadius: '22px',
-          padding: '24px 18px 26px',
-          boxShadow: '0 18px 46px rgba(0, 71, 255, 0.06)',
+          borderRadius: '20px',
+          padding: '20px 14px 22px',
+          boxShadow: '0 14px 36px rgba(0, 71, 255, 0.05)',
         }}
       >
         <div
@@ -420,20 +421,19 @@ export default function IntegrationDiagram({
             fontWeight: 600,
             letterSpacing: '0.1em',
             color: '#64748B',
-            marginBottom: '14px',
+            marginBottom: '12px',
           }}
         >
-          UPSTREAM INTEGRATIONS
+          CONNECTED CHANNELS
         </div>
 
-        {/* Source Connectors */}
+        {/* 3x3 Symmetrical Grid of 9 Tools */}
         <div
           style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: '10px',
-            marginBottom: '16px',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            gap: '8px',
+            marginBottom: '8px',
           }}
         >
           {connectors.map((connector) => (
@@ -442,20 +442,31 @@ export default function IntegrationDiagram({
               type="button"
               onClick={() => onSelectNode({ type: 'connector', data: connector })}
               style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '999px',
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #E2E8F0',
-                boxShadow: '0 6px 14px rgba(15, 23, 42, 0.06)',
-                display: 'inline-flex',
+                border: '1px solid #E5EDF8',
+                borderRadius: '12px',
+                padding: '10px 6px',
+                boxShadow: '0 3px 10px rgba(15, 23, 42, 0.035)',
+                display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
-                padding: 0,
+                gap: '6px',
               }}
-              aria-label={connector.name}
             >
               <ConnectorLogo slug={connector.slug} />
+              <span
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '10.5px',
+                  fontWeight: 600,
+                  color: '#1E293B',
+                  lineHeight: 1.15,
+                  textAlign: 'center',
+                }}
+              >
+                {connector.name}
+              </span>
             </button>
           ))}
         </div>
@@ -466,7 +477,7 @@ export default function IntegrationDiagram({
           style={{
             position: 'relative',
             width: '2px',
-            height: '30px',
+            height: '22px',
             margin: '0 auto',
             background: 'linear-gradient(180deg, #CBD5E1 0%, #0077FF 100%)',
           }}
@@ -487,15 +498,15 @@ export default function IntegrationDiagram({
         </div>
 
         {/* Central Glowing Core Orb */}
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '6px 0' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '4px 0' }}>
           <button
             type="button"
             onClick={() => onSelectNode({ type: 'core', data: null })}
             className="core-orb"
             aria-label="Rimjhim.ai Unified Core"
             style={{
-              width: '92px',
-              height: '92px',
+              width: '76px',
+              height: '76px',
               borderRadius: '999px',
               border: '2px solid rgba(103, 232, 249, 0.72)',
               background:
@@ -506,20 +517,8 @@ export default function IntegrationDiagram({
               padding: 0,
             }}
           >
-            <RimjhimLogo variant="white" size={58} />
+            <RimjhimLogo variant="white" size={44} />
           </button>
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '9.5px',
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              color: '#0057FF',
-              marginTop: '10px',
-            }}
-          >
-            RIMJHIM.AI UNIFIED CORE
-          </span>
         </div>
 
         {/* Animated Vertical Wire Bottom */}
@@ -528,8 +527,8 @@ export default function IntegrationDiagram({
           style={{
             position: 'relative',
             width: '2px',
-            height: '28px',
-            margin: '4px auto 12px',
+            height: '22px',
+            margin: '4px auto 10px',
             background: 'linear-gradient(180deg, #00A8FF 0%, #00D4FF 100%)',
           }}
         >
@@ -557,19 +556,19 @@ export default function IntegrationDiagram({
             fontWeight: 600,
             letterSpacing: '0.1em',
             color: '#64748B',
-            marginBottom: '12px',
+            marginBottom: '10px',
           }}
         >
-          NORMALIZED OUTPUTS
+          AI AUTOMATIONS
         </div>
 
-        {/* Cyan Destination Tags */}
+        {/* Clean Cyan Destination Pills */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'center',
-            gap: '8px',
+            gap: '7px',
           }}
         >
           {destinations.map((dest) => (
@@ -578,15 +577,14 @@ export default function IntegrationDiagram({
               type="button"
               onClick={() => onSelectNode({ type: 'destination', data: dest })}
               style={{
-                background: 'linear-gradient(90deg, #B8F2FF 0%, #8AE8FF 100%)',
-                border: '1px solid #38BDF8',
-                borderRadius: '5px',
-                padding: '7px 13px',
+                background: 'linear-gradient(90deg, #D9F7FF 0%, #B8EEFF 100%)',
+                border: '1px solid #7DD3FC',
+                borderRadius: '999px',
+                padding: '6px 12px',
                 fontFamily: 'var(--font-sans)',
-                fontSize: '12px',
+                fontSize: '11.5px',
                 fontWeight: 600,
                 color: '#061B3A',
-                boxShadow: '0 4px 12px rgba(0, 180, 255, 0.14)',
               }}
             >
               {dest.label}

@@ -17,11 +17,11 @@ export default function HeroSection({ onRequestDemo }) {
         style={{
           fontFamily: 'var(--font-serif)',
           fontWeight: 400,
-          fontSize: 'clamp(34px, 5.2vw, 54px)',
-          lineHeight: 1.07,
+          fontSize: 'clamp(30px, 7.2vw, 54px)',
+          lineHeight: 1.08,
           letterSpacing: '-0.025em',
           color: '#111315',
-          margin: '0 auto 18px',
+          margin: '0 auto 16px',
           maxWidth: '900px',
         }}
       >
