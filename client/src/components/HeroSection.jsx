@@ -49,9 +49,8 @@ export default function HeroSection({ onRequestDemo }) {
           maxWidth: '900px',
         }}
       >
-        Ship Integrated Features Faster
-        <br />
-        Without Backend Bottlenecks
+        No Marketing Knowledge? <br />
+        No Problem. Just Chat on WhatsApp!
       </h1>
 
       {/* Subheadline */}
