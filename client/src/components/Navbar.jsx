@@ -255,8 +255,42 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           </button>
         </nav>
 
-        {/* Right Actions (CTA + Mobile Toggle) */}
+        {/* Right Actions (Login + CTA + Mobile Toggle) */}
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+          <a
+            href="https://app.rimjhimai.kalaakchar.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar-login"
+            style={{
+              backgroundColor: 'transparent',
+              color: '#071430',
+              border: '1px solid #CBD5E1',
+              borderRadius: scrolled ? '6px' : '4px',
+              padding: scrolled ? '8px 14px' : '10px 16px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: scrolled ? '10.5px' : '11px',
+              fontWeight: 500,
+              letterSpacing: '0.08em',
+              whiteSpace: 'nowrap',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transition: 'background-color 0.15s ease, border-color 0.15s ease, padding 0.25s ease, border-radius 0.25s ease',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#F1F5F9';
+              e.currentTarget.style.borderColor = '#94A3B8';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'transparent';
+              e.currentTarget.style.borderColor = '#CBD5E1';
+            }}
+          >
+            LOGIN
+          </a>
+
           <button
             type="button"
             className="navbar-cta"
@@ -342,6 +376,30 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               {label}
             </button>
           ))}
+          <a
+            href="https://app.rimjhimai.kalaakchar.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              width: '100%',
+              textAlign: 'center',
+              padding: '10px 12px',
+              marginTop: '4px',
+              backgroundColor: '#F8FAFC',
+              border: '1px solid #CBD5E1',
+              borderRadius: '6px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '12px',
+              fontWeight: 600,
+              letterSpacing: '0.08em',
+              color: '#071430',
+              textDecoration: 'none',
+              display: 'block',
+            }}
+          >
+            LOGIN
+          </a>
         </div>
       )}
     </header>
