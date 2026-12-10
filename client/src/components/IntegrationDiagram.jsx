@@ -206,18 +206,6 @@ export default function IntegrationDiagram({
             );
           })}
 
-          {/* Subtle warning triangles near center convergence (matching image) */}
-          <g transform="translate(468, 192)" opacity="0.88">
-            <polygon points="6,0 12,10 0,10" fill="#FEE2E2" stroke="#EF4444" strokeWidth="1.2" />
-            <rect x="5.4" y="3.5" width="1.2" height="3.2" fill="#EF4444" />
-            <circle cx="6" cy="8.2" r="0.7" fill="#EF4444" />
-          </g>
-          <g transform="translate(490, 203)" opacity="0.82">
-            <polygon points="5,0 10,9 0,9" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="1.1" />
-            <rect x="4.5" y="3" width="1" height="2.8" fill="#D97706" />
-            <circle cx="5" cy="7.2" r="0.65" fill="#D97706" />
-          </g>
-
           {/* Outgoing Clean Stream Wires */}
           {DESTINATION_COORDS.map((dest) => {
             const pathD = buildOutgoingPath(dest);
@@ -252,6 +240,7 @@ export default function IntegrationDiagram({
         {connectors.map((connector, idx) => {
           const coord = CONNECTOR_COORDS[connector.slug];
           if (!coord) return null;
+          const isHovered = hoveredSlug === connector.slug;
           const isSelected =
             selectedNode?.type === 'connector' && selectedNode.data?.slug === connector.slug;
 
@@ -259,7 +248,7 @@ export default function IntegrationDiagram({
             <button
               key={connector.slug}
               type="button"
-              title={`${connector.name} (${connector.category}) — Click to inspect`}
+              aria-label={connector.name}
               onMouseEnter={() => setHoveredSlug(connector.slug)}
               onMouseLeave={() => setHoveredSlug(null)}
               onClick={() => onSelectNode({ type: 'connector', data: connector })}
@@ -273,60 +262,41 @@ export default function IntegrationDiagram({
                 height: '48px',
                 borderRadius: '999px',
                 backgroundColor: '#FFFFFF',
-                border: isSelected ? '2px solid #1A66FF' : '1px solid #E8EBEF',
-                boxShadow: isSelected
-                  ? '0 8px 22px rgba(26, 102, 255, 0.22)'
+                border: isSelected || isHovered ? '2px solid #0057FF' : '1px solid #E8EBEF',
+                boxShadow: isSelected || isHovered
+                  ? '0 8px 22px rgba(0, 87, 255, 0.22)'
                   : '0 6px 16px rgba(15, 23, 42, 0.06)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 padding: 0,
+                zIndex: isHovered ? 20 : 4,
                 transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
               }}
             >
               <ConnectorLogo slug={connector.slug} />
-            </button>
-          );
-        })}
-
-        {/* Bottleneck Pills on Left Wires */}
-        {bottlenecks.map((item) => {
-          const pos = BOTTLENECK_COORDS[item.label];
-          if (!pos) return null;
-          const isSelected =
-            selectedNode?.type === 'bottleneck' && selectedNode.data?.id === item.id;
-
-          return (
-            <button
-              key={item.id}
-              type="button"
-              title={`${item.label}: ${item.description}`}
-              onClick={() => {
-                onSelectNode({ type: 'bottleneck', data: item });
-                onToggleBottleneck?.(item.id);
-              }}
-              style={{
-                position: 'absolute',
-                left: `${(pos.x / 1160) * 100}%`,
-                top: `${(pos.y / 430) * 100}%`,
-                transform: 'translate(-50%, -50%)',
-                backgroundColor: 'rgba(255, 255, 255, 0.94)',
-                border: isSelected ? '1px solid #1A66FF' : '1px solid rgba(229, 231, 235, 0.9)',
-                borderRadius: '999px',
-                padding: '3px 9px 3px 4px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: '0 2px 8px rgba(15, 23, 42, 0.05)',
-                fontSize: '11px',
-                fontWeight: 500,
-                color: '#4B5563',
-                whiteSpace: 'nowrap',
-                zIndex: 4,
-              }}
-            >
-              {renderBottleneckIcon(item.label, item.mitigated)}
-              <span>{item.label}</span>
+              {isHovered && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: 'calc(100% + 8px)',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    backgroundColor: '#071430',
+                    color: '#FFFFFF',
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    whiteSpace: 'nowrap',
+                    boxShadow: '0 6px 16px rgba(7, 20, 48, 0.2)',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  {connector.name}
+                </span>
+              )}
             </button>
           );
         })}
@@ -487,44 +457,6 @@ export default function IntegrationDiagram({
               aria-label={connector.name}
             >
               <ConnectorLogo slug={connector.slug} />
-            </button>
-          ))}
-        </div>
-
-        {/* Intercepted Bottlenecks */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'center',
-            gap: '8px',
-            marginBottom: '12px',
-          }}
-        >
-          {bottlenecks.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                onSelectNode({ type: 'bottleneck', data: item });
-                onToggleBottleneck?.(item.id);
-              }}
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #E5E7EB',
-                borderRadius: '999px',
-                padding: '4px 11px 4px 6px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11px',
-                fontWeight: 500,
-                color: '#475569',
-                boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
-              }}
-            >
-              {renderBottleneckIcon(item.label, item.mitigated)}
-              <span>{item.label}</span>
             </button>
           ))}
         </div>
