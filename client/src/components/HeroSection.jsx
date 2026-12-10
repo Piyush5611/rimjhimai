@@ -65,8 +65,7 @@ export default function HeroSection({ onRequestDemo }) {
           fontWeight: 400,
         }}
       >
-        Rimjhim.ai helps product teams launch user-facing features faster by abstracting away
-        integration complexity with built-in observability and fewer engineering dependencies.
+        Create, launch and manage Google & Meta Ads through simple WhatsApp conversations. No technical skills or marketing expertise required. Just tell Rimjhim.ai what you need!
       </p>
 
       {/* Split Cyan + Deep Navy CTA Button */}
