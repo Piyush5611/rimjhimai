@@ -124,7 +124,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           }}
         >
           <RimjhimLogo size={scrolled ? 36 : 34} />
-          {!scrolled && <span>Rimjhim.ai</span>}
+          <span className={scrolled ? 'brand-wordmark-scrolled' : ''}>Rimjhim AI</span>
         </a>
 
         {/* Center Navigation */}

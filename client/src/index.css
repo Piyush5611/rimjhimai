@@ -167,6 +167,10 @@ a {
   display: none !important;
 }
 
+.brand-wordmark-scrolled {
+  display: none;
+}
+
 /* Diagram responsive switching */
 .diagram-desktop {
   display: block;
@@ -259,6 +263,11 @@ a {
 
   .mobile-menu-btn {
     display: inline-flex !important;
+  }
+
+  .brand-wordmark-scrolled {
+    display: inline !important;
+    font-size: 17px;
   }
 
   .diagram-desktop {
