@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X, CheckCircle2 } from 'lucide-react';
 
 export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
@@ -11,6 +11,15 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
   });
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      const frame = requestAnimationFrame(() => setEntered(true));
+      return () => cancelAnimationFrame(frame);
+    }
+    setEntered(false);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -38,9 +47,12 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
   };
 
   const resetAndClose = () => {
-    setResult(null);
-    setError('');
-    onClose();
+    setEntered(false);
+    setTimeout(() => {
+      setResult(null);
+      setError('');
+      onClose();
+    }, 220);
   };
 
   return (
@@ -58,6 +70,8 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
         justifyContent: 'center',
         padding: '20px',
         zIndex: 100,
+        opacity: entered ? 1 : 0,
+        transition: 'opacity 0.22s ease',
       }}
       onClick={resetAndClose}
     >
@@ -67,6 +81,10 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
           position: 'relative',
           width: '100%',
           maxWidth: '450px',
+          opacity: entered ? 1 : 0,
+          transform: entered ? 'scale(1) translateY(0)' : 'scale(0.94) translateY(14px)',
+          transition:
+            'opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
