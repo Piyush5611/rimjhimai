@@ -396,7 +396,7 @@ export default function IntegrationDiagram({
             padding: '4px 12px',
           }}
         >
-          CLICK ANY NODE OR PILL TO INSPECT TELEMETRY
+          CLICK ANY TOOL OR FEATURE TO VIEW DETAILS
         </span>
       </div>
 
