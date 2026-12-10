@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Sparkles, X } from 'lucide-react';
 
 export default function InspectorDrawer({
@@ -6,6 +6,14 @@ export default function InspectorDrawer({
   onClose,
   selectedNode,
 }) {
+  useEffect(() => {
+    if (!isOpen || !selectedNode) return;
+    const timer = setTimeout(() => {
+      onClose?.();
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, [isOpen, selectedNode, onClose]);
+
   if (!isOpen || !selectedNode) return null;
 
   return (
