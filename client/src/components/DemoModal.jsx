@@ -226,7 +226,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                       name="fullName"
                       required
                       type="text"
-                      placeholder="Alex Rivera"
+                      placeholder="Rahul Sharma"
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                       style={inputStyle}
@@ -254,7 +254,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                     id="demo-work-email"
                     name="workEmail"
                     type="email"
-                    placeholder="alex@company.com"
+                    placeholder="rahul@sharmabuilders.in"
                     value={form.workEmail}
                     onChange={(e) => setForm({ ...form, workEmail: e.target.value })}
                     style={inputStyle}
@@ -268,7 +268,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                     name="company"
                     required
                     type="text"
-                    placeholder="RealBuild Developers"
+                    placeholder="Sharma Realty Pvt. Ltd."
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     style={inputStyle}
