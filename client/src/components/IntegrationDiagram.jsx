@@ -177,11 +177,12 @@ export default function IntegrationDiagram({
           }}
         >
           {/* Incoming Left Connector Wires */}
-          {connectors.map((connector) => {
+          {connectors.map((connector, idx) => {
             const pathD = buildIncomingPath(connector.slug);
             const isActive =
               hoveredSlug === connector.slug ||
               (selectedNode?.type === 'connector' && selectedNode.data?.slug === connector.slug);
+            const delayClass = idx % 4 === 0 ? '' : `flow-stream-cyan-delay-${idx % 4}`;
 
             return (
               <g key={connector.slug}>
@@ -192,16 +193,14 @@ export default function IntegrationDiagram({
                   strokeWidth={isActive ? 2 : 1.35}
                   style={{ transition: 'stroke 0.2s ease, stroke-width 0.2s ease' }}
                 />
-                {isActive && (
-                  <path
-                    d={pathD}
-                    fill="none"
-                    stroke="#18B6E6"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    className="flow-stream-cyan"
-                  />
-                )}
+                <path
+                  d={pathD}
+                  fill="none"
+                  stroke="#18B6E6"
+                  strokeWidth={isActive ? 2.4 : 2.1}
+                  strokeLinecap="round"
+                  className={`flow-stream-cyan ${delayClass}`}
+                />
               </g>
             );
           })}
