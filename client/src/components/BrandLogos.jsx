@@ -63,12 +63,13 @@ export function ConnectorLogo({ slug }) {
 
     case 'meta-ads':
       return (
-        <svg width="24" height="24" viewBox="0 0 28 18" fill="none" aria-label="Meta Ads">
+        <svg width="26" height="18" viewBox="0 0 28 19" fill="none" aria-label="Meta Ads">
           <path
-            d="M8.2 3C4.8 3 2.5 5.9 2.5 9.2C2.5 12.6 4.7 15 7.4 15C9.5 15 11.2 13.5 13.6 9.5C16 5.5 17.7 4 19.8 4C22.5 4 24.7 6.4 24.7 9.8C24.7 13.1 22.4 15 19.6 15C17.4 15 15.8 13.4 14.3 10.9"
+            d="M7.2 4.5C4.3 4.5 2.2 6.8 2.2 9.5C2.2 12.2 4.3 14.5 7.2 14.5C9.8 14.5 11.6 12.2 14 9.5C16.4 6.8 18.2 4.5 20.8 4.5C23.7 4.5 25.8 6.8 25.8 9.5C25.8 12.2 23.7 14.5 20.8 14.5C18.2 14.5 16.4 12.2 14 9.5C11.6 6.8 9.8 4.5 7.2 4.5Z"
             stroke="#0081FB"
-            strokeWidth="2.6"
+            strokeWidth="2.7"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       );
