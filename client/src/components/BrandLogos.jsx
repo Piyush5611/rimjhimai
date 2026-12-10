@@ -119,20 +119,24 @@ export function ConnectorLogo({ slug }) {
 
     case 'google-sheet':
       return (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-label="Google Sheet">
-          <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0F9D58" />
-          <rect x="7" y="8" width="10" height="9" rx="1" fill="#FFFFFF" />
-          <line x1="7" y1="11.5" x2="17" y2="11.5" stroke="#0F9D58" strokeWidth="1.3" />
-          <line x1="7" y1="14.5" x2="17" y2="14.5" stroke="#0F9D58" strokeWidth="1.3" />
-          <line x1="11.5" y1="8" x2="11.5" y2="17" stroke="#0F9D58" strokeWidth="1.3" />
+        <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-label="Google Sheet">
+          <path d="M5 2C3.9 2 3 2.9 3 4V22C3 23.1 3.9 24 5 24H19C20.1 24 21 23.1 21 22V8L15 2H5Z" fill="#0F9D58" />
+          <path d="M15 2V8H21L15 2Z" fill="#87CEAC" />
+          <path d="M15 8L21 14V8H15Z" fill="#0B8043" opacity="0.35" />
+          <rect x="6.5" y="11" width="11" height="8.5" rx="0.8" fill="none" stroke="#FFFFFF" strokeWidth="1.4" />
+          <line x1="6.5" y1="15.2" x2="17.5" y2="15.2" stroke="#FFFFFF" strokeWidth="1.3" />
+          <line x1="11.2" y1="11" x2="11.2" y2="19.5" stroke="#FFFFFF" strokeWidth="1.3" />
         </svg>
       );
 
     case 'gmail':
       return (
-        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-label="Gmail">
-          <path d="M3 7.5V17.5C3 18.3 3.7 19 4.5 19H6.5V10.8L12 14.8L17.5 10.8V19H19.5C20.3 19 21 18.3 21 17.5V7.5L12 14L3 7.5Z" fill="#EA4335" />
-          <path d="M3 7.5C3 6.2 4.5 5.5 5.5 6.3L12 11.2L18.5 6.3C19.5 5.5 21 6.2 21 7.5L17.5 10.8L12 14.8L6.5 10.8L3 7.5Z" fill="#FBBC05" />
+        <svg width="24" height="20" viewBox="0 0 24 18" fill="none" aria-label="Gmail">
+          <path d="M1.5 4.2V15.5C1.5 16.3 2.2 17 3 17H6V8.6L1.5 4.2Z" fill="#4285F4" />
+          <path d="M22.5 4.2V15.5C22.5 16.3 21.8 17 21 17H18V8.6L22.5 4.2Z" fill="#34A853" />
+          <path d="M18 8.6V3L12 7.5L6 3V8.6L12 13.1L18 8.6Z" fill="#EA4335" />
+          <path d="M18 3V8.6L22.5 4.2C22.5 2.4 20.5 1.3 19 2.3L18 3Z" fill="#FBBC04" />
+          <path d="M6 3V8.6L1.5 4.2C1.5 2.4 3.5 1.3 5 2.3L6 3Z" fill="#C5221F" />
         </svg>
       );
 
