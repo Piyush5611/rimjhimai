@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { EyebrowChipIcon } from './BrandLogos';
 
 export default function HeroSection({ onRequestDemo }) {
   return (
@@ -13,29 +12,6 @@ export default function HeroSection({ onRequestDemo }) {
         textAlign: 'center',
       }}
     >
-      {/* Eyebrow Badge */}
-      <div
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px',
-          marginBottom: '16px',
-        }}
-      >
-        <EyebrowChipIcon />
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: '11px',
-            fontWeight: 500,
-            letterSpacing: '0.1em',
-            color: '#4B5563',
-          }}
-        >
-          AI ENGINEERING TEAMS
-        </span>
-      </div>
-
       {/* Main Editorial Serif Headline */}
       <h1
         style={{
