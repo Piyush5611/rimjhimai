@@ -92,7 +92,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
             backgroundColor: '#FFFFFF',
             borderRadius: '24px',
             boxShadow: '0 24px 64px rgba(15, 23, 42, 0.18)',
-            padding: '28px 28px 26px',
+            padding: '34px 32px 30px',
           }}
         >
           {/* Circular Close Button */}
@@ -196,10 +196,10 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                 Tell us about your business
               </h2>
 
-              <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '12px' }}>
+              <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
                 <div
                   className="demo-form-row"
-                  style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}
+                  style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}
                 >
                   <label style={labelStyle}>
                     <span>Name *</span>
@@ -339,15 +339,15 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
 const labelStyle = {
   display: 'flex',
   flexDirection: 'column',
-  gap: '5px',
-  fontSize: '12px',
+  gap: '7px',
+  fontSize: '12.5px',
   fontWeight: 500,
   color: '#374151',
 };
 
 const inputStyle = {
   width: '100%',
-  padding: '10px 12px',
+  padding: '12px 14px',
   borderRadius: '10px',
   border: '1px solid #E2E8F0',
   backgroundColor: '#F8FAFC',
