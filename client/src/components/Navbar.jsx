@@ -281,7 +281,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               e.currentTarget.style.backgroundColor = '#071430';
             }}
           >
-            BOOK A DEMO
+            START FREE TRIAL
           </button>
 
           <button
