@@ -3,28 +3,32 @@ import { AlertTriangle, Clock, ShieldAlert } from 'lucide-react';
 import { ConnectorLogo, RimjhimLogo } from './BrandLogos';
 
 const CONNECTOR_COORDS = {
-  oracle: { x: 132, y: 68, wireEndY: 198 },
-  workday: { x: 258, y: 108, wireEndY: 205 },
-  netsuite: { x: 166, y: 174, wireEndY: 212 },
-  box: { x: 86, y: 232, wireEndY: 219 },
-  jira: { x: 222, y: 274, wireEndY: 226 },
-  salesforce: { x: 142, y: 342, wireEndY: 232 },
-  slack: { x: 242, y: 382, wireEndY: 238 },
+  'google-ads': { x: 132, y: 44, wireEndY: 192 },
+  'meta-ads': { x: 254, y: 84, wireEndY: 199 },
+  'linkedin-ads': { x: 158, y: 128, wireEndY: 205 },
+  whatsapp: { x: 88, y: 172, wireEndY: 211 },
+  website: { x: 222, y: 215, wireEndY: 217 },
+  'google-analytics': { x: 120, y: 258, wireEndY: 223 },
+  'google-sheet': { x: 244, y: 302, wireEndY: 229 },
+  gmail: { x: 142, y: 346, wireEndY: 235 },
+  'crm-systems': { x: 232, y: 388, wireEndY: 241 },
 };
 
 const BOTTLENECK_COORDS = {
-  Timeout: { x: 306, y: 72 },
-  'Broken API': { x: 326, y: 152 },
-  'Auth Failure': { x: 418, y: 222 },
-  'Sync Failed': { x: 308, y: 328 },
+  Timeout: { x: 312, y: 60 },
+  'Broken API': { x: 332, y: 148 },
+  'Auth Failure': { x: 416, y: 222 },
+  'Sync Failed': { x: 318, y: 330 },
 };
 
 const DESTINATION_COORDS = [
-  { slug: 'crm-systems', startY: 200, endX: 882, endY: 58, cyanHighlight: true, delayClass: '' },
-  { slug: 'erp-suites', startY: 209, endX: 882, endY: 128, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-1' },
-  { slug: 'data-platforms-warehouses', startY: 218, endX: 882, endY: 214, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-2' },
-  { slug: 'automation-tools', startY: 227, endX: 882, endY: 304, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-3' },
-  { slug: 'custom-apps', startY: 236, endX: 882, endY: 376, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-1' },
+  { slug: 'marketing-automation', startY: 192, endX: 856, endY: 44, cyanHighlight: true, delayClass: '' },
+  { slug: 'create-launch-campaigns', startY: 201, endX: 856, endY: 102, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-1' },
+  { slug: 'lead-generation-management', startY: 210, endX: 856, endY: 160, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-2' },
+  { slug: 'automated-follow-ups', startY: 218, endX: 856, endY: 218, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-3' },
+  { slug: 'automated-analytics-reporting', startY: 226, endX: 856, endY: 276, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-1' },
+  { slug: 'ai-marketing-assistant', startY: 235, endX: 856, endY: 334, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-2' },
+  { slug: 'whatsapp-automation', startY: 244, endX: 856, endY: 392, cyanHighlight: true, delayClass: 'flow-stream-cyan-delay-3' },
 ];
 
 function buildIncomingPath(slug) {
