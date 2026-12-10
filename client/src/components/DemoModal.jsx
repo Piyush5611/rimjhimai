@@ -4,11 +4,10 @@ import { X, CheckCircle2, ArrowRight } from 'lucide-react';
 export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
   const [form, setForm] = useState({
     fullName: '',
+    phoneNumber: '',
     workEmail: '',
     company: '',
-    teamSize: '11-50',
-    targetIntegrations: 'Salesforce, NetSuite, Workday',
-    notes: '',
+    message: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -20,19 +19,23 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
     e.preventDefault();
     setError('');
 
-    if (!form.fullName.trim() || !form.workEmail.trim() || !form.company.trim()) {
-      setError('Full name, work email, and company are required.');
+    if (
+      !form.fullName.trim() ||
+      !form.phoneNumber.trim() ||
+      !form.workEmail.trim() ||
+      !form.company.trim()
+    ) {
+      setError('Name, phone number, email, and company name are required.');
       return;
     }
 
     const demoRecord = {
       id: Date.now(),
       full_name: form.fullName.trim(),
+      phone_number: form.phoneNumber.trim(),
       work_email: form.workEmail.trim(),
       company: form.company.trim(),
-      team_size: form.teamSize,
-      target_integrations: form.targetIntegrations,
-      notes: form.notes,
+      message: form.message.trim(),
       source_cta: sourceCta,
     };
 
@@ -177,23 +180,39 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
             </p>
 
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '12px' }}>
-              <label style={labelStyle}>
-                <span>Full Name *</span>
-                <input
-                  id="demo-full-name"
-                  name="fullName"
-                  required
-                  type="text"
-                  placeholder="Alex Rivera"
-                  value={form.fullName}
-                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  style={inputStyle}
-                />
-              </label>
+              <div className="demo-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <label style={labelStyle}>
+                  <span>Name *</span>
+                  <input
+                    id="demo-full-name"
+                    name="fullName"
+                    required
+                    type="text"
+                    placeholder="Alex Rivera"
+                    value={form.fullName}
+                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                    style={inputStyle}
+                  />
+                </label>
+
+                <label style={labelStyle}>
+                  <span>Number *</span>
+                  <input
+                    id="demo-phone-number"
+                    name="phoneNumber"
+                    required
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={form.phoneNumber}
+                    onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
+                    style={inputStyle}
+                  />
+                </label>
+              </div>
 
               <div className="demo-form-row" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <label style={labelStyle}>
-                  <span>Work Email *</span>
+                  <span>Email *</span>
                   <input
                     id="demo-work-email"
                     name="workEmail"
@@ -207,7 +226,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                 </label>
 
                 <label style={labelStyle}>
-                  <span>Company *</span>
+                  <span>Company Name *</span>
                   <input
                     id="demo-company"
                     name="company"
@@ -221,45 +240,15 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                 </label>
               </div>
 
-              <div className="demo-form-row" style={{ display: 'grid', gridTemplateColumns: '140px 1fr', gap: '12px' }}>
-                <label style={labelStyle}>
-                  <span>Team Size</span>
-                  <select
-                    id="demo-team-size"
-                    name="teamSize"
-                    value={form.teamSize}
-                    onChange={(e) => setForm({ ...form, teamSize: e.target.value })}
-                    style={inputStyle}
-                  >
-                    <option value="1-10">1-10</option>
-                    <option value="11-50">11-50</option>
-                    <option value="51-250">51-250</option>
-                    <option value="250+">250+</option>
-                  </select>
-                </label>
-
-                <label style={labelStyle}>
-                  <span>Target Systems</span>
-                  <input
-                    id="demo-target-integrations"
-                    name="targetIntegrations"
-                    type="text"
-                    value={form.targetIntegrations}
-                    onChange={(e) => setForm({ ...form, targetIntegrations: e.target.value })}
-                    style={inputStyle}
-                  />
-                </label>
-              </div>
-
               <label style={labelStyle}>
-                <span>Notes</span>
+                <span>Message</span>
                 <textarea
-                  id="demo-notes"
-                  name="notes"
-                  rows={2}
-                  placeholder="Any bottlenecks with auth, rate limits, or schema sync?"
-                  value={form.notes}
-                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  id="demo-message"
+                  name="message"
+                  rows={3}
+                  placeholder="Tell us about your requirements..."
+                  value={form.message}
+                  onChange={(e) => setForm({ ...form, message: e.target.value })}
                   style={{ ...inputStyle, resize: 'vertical' }}
                 />
               </label>
