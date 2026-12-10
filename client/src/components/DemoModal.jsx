@@ -211,7 +211,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
                   color: '#111315',
                 }}
               >
-                Tell us about your business
+                Book Your Free Demo
               </h2>
 
               <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
