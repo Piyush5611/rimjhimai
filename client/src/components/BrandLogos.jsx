@@ -55,9 +55,9 @@ export function ConnectorLogo({ slug }) {
     case 'google-ads':
       return (
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Google Ads">
-          <path d="M10.2 3.2L2.8 16.4C2 17.8 3 19.5 4.6 19.5C5.5 19.5 6.3 19 6.7 18.2L14 5L10.2 3.2Z" fill="#FBBC04" />
-          <path d="M13.8 3.2L21.2 16.4C22 17.8 21 19.5 19.4 19.5C18.5 19.5 17.7 19 17.3 18.2L10 5L13.8 3.2Z" fill="#4285F4" />
-          <circle cx="5.2" cy="17.2" r="2.6" fill="#34A853" />
+          <line x1="12" y1="5.2" x2="5.5" y2="17.2" stroke="#FBBC04" strokeWidth="5.4" strokeLinecap="round" />
+          <line x1="12" y1="5.2" x2="18.5" y2="17.2" stroke="#4285F4" strokeWidth="5.4" strokeLinecap="round" />
+          <circle cx="5.5" cy="17.2" r="2.8" fill="#34A853" />
         </svg>
       );
 
