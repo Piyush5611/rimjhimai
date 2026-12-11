@@ -125,7 +125,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
               margin: '0 0 18px',
             }}
           >
-            One AI Platform. Every Marketing Tool You Need.
+            Everything You Need to Grow Your Business.
           </h2>
 
           <div
@@ -150,7 +150,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
               maxWidth: '310px',
             }}
           >
-            From launching campaigns to managing leads and tracking results, bring your entire marketing workflow together with Rimjhim.ai.
+            From running ads and managing social media to converting WhatsApp conversations into customers — Rimjhim.ai brings your entire marketing journey together in one intelligent platform.
           </p>
 
           <div
