@@ -94,9 +94,7 @@ export default function SalesFunnelSection({
               margin: '0 0 16px',
             }}
           >
-            Turn Visitors Into
-            <br />
-            Loyal Customers
+            Turn More Visitors Into Customers.
           </h2>
 
           <p
@@ -108,7 +106,7 @@ export default function SalesFunnelSection({
               margin: '0 0 28px',
             }}
           >
-            A complete sales funnel to attract, engage, and convert your audience — powered by AI.
+            Getting visitors is just the beginning. Rimjhim.ai helps you attract people, bring in leads, follow up with them, and turn them into customers — all in one place.
           </p>
 
           <div
@@ -184,7 +182,7 @@ export default function SalesFunnelSection({
               gap: '8px',
             }}
           >
-            {['3.2X Site Visits', '64% Faster Follow-up', '24/7 AI Nurturing'].map((stat) => (
+            {['Reach More People', 'Faster Follow-ups', '24/7 AI Support'].map((stat) => (
               <span
                 key={stat}
                 style={{
