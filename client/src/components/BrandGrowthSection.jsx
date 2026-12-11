@@ -91,16 +91,6 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
               boxShadow: '0 2px 10px rgba(0, 87, 255, 0.06)',
             }}
           >
-            <span
-              aria-hidden="true"
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '999px',
-                backgroundColor: '#00D4FF',
-                boxShadow: '0 0 0 3px rgba(0, 212, 255, 0.24)',
-              }}
-            />
 
           </div>
 
@@ -108,7 +98,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(36px, 3.8vw, 48px)',
-              fontWeight: 400,
+              fontWeight: 600,
               lineHeight: 1.08,
               letterSpacing: '-0.025em',
               color: '#111315',
@@ -137,35 +127,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
             From running ads and managing social media to converting WhatsApp conversations into customers — Rimjhim.ai brings your entire marketing journey together in one intelligent platform.
           </p>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '8px',
-              maxWidth: '300px',
-            }}
-          >
-            {['360° Touchpoints', 'Unified Identity', 'AI-Guided', 'Omnichannel'].map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  fontWeight: 500,
-                  letterSpacing: '0.05em',
-                  color: '#1E293B',
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #DCE6F5',
-                  borderRadius: '999px',
-                  padding: '5px 11px',
-                  boxShadow: '0 2px 8px rgba(0, 71, 255, 0.04)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+
         </div>
 
         {/* Right 2x2 Cards Grid */}
