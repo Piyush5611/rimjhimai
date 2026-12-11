@@ -463,6 +463,15 @@ export default function App() {
         </RevealSection>
 
         <RevealSection>
+          <PlatformInActionSection
+            leads={leads}
+            totalLeadCount={totalLeadCount}
+            onBookSiteVisit={() => setDemoModal({ open: true, sourceCta: 'book_a_demo' })}
+            onCycleLead={handleCycleLead}
+          />
+        </RevealSection>
+
+        <RevealSection>
           <PerformanceDashboardSection
             metrics={dashboardMetrics}
             ranges={dashboardRanges}
@@ -474,15 +483,6 @@ export default function App() {
         <RevealSection>
           <ManagementShowcaseSection
             onExplore={() => setDemoModal({ open: true, sourceCta: 'request_a_demo' })}
-          />
-        </RevealSection>
-
-        <RevealSection>
-          <PlatformInActionSection
-            leads={leads}
-            totalLeadCount={totalLeadCount}
-            onBookSiteVisit={() => setDemoModal({ open: true, sourceCta: 'book_a_demo' })}
-            onCycleLead={handleCycleLead}
           />
         </RevealSection>
 
