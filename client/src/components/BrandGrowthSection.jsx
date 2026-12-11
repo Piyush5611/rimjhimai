@@ -80,59 +80,40 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
         >
           <div
             style={{
-              display: 'flex',
+              display: 'inline-flex',
               alignItems: 'center',
-              gap: '12px',
-              width: '100%',
-              maxWidth: '340px',
+              gap: '8px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              padding: '6px 14px',
               marginBottom: '20px',
+              boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
             }}
           >
-            <div
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="rimjhimSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="rgb(0, 119, 255)" />
+                  <stop offset="100%" stopColor="rgb(0, 119, 255)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+                fill="url(#rimjhimSparkleGrad)"
+              />
+            </svg>
+            <span
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #E2E8F0',
-                borderRadius: '8px',
-                padding: '6px 14px',
-                flexShrink: 0,
-                boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                fontFamily: 'var(--font-sans)',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                letterSpacing: '0.01em',
+                color: '#0F172A',
               }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="rimjhimSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="rgb(0, 119, 255)" />
-                    <stop offset="100%" stopColor="rgb(0, 119, 255)" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
-                  fill="url(#rimjhimSparkleGrad)"
-                />
-              </svg>
-              <span
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  letterSpacing: '0.01em',
-                  color: '#0F172A',
-                }}
-              >
-                The Rimjhim AI Ecosystem
-              </span>
-            </div>
-            <div
-              aria-hidden="true"
-              style={{
-                flex: 1,
-                height: 0,
-                borderTop: '1.5px dashed #CBD5E1',
-              }}
-            />
+              The Rimjhim AI Ecosystem
+            </span>
           </div>
 
           <h2
@@ -146,7 +127,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
               margin: '0 0 18px',
             }}
           >
-            Everything You Need to Grow Your Business.
+            Everything You Need to Grow Your Business
           </h2>
 
           <div
@@ -281,16 +262,6 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
                     '0 10px 24px rgba(7, 20, 48, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
                 }}
               >
-                <span
-                  aria-hidden="true"
-                  style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '999px',
-                    backgroundColor: '#00D4FF',
-                    boxShadow: '0 0 8px rgba(0, 212, 255, 0.9)',
-                  }}
-                />
                 <span>{card.badge_title}</span>
               </div>
 
