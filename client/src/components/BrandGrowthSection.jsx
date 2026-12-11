@@ -110,24 +110,22 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
                 color: '#0057FF',
               }}
             >
-              Brand Ecosystem
+              ✨ THE RIMJHIM.AI ECOSYSTEM
             </span>
           </div>
 
           <h2
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(52px, 5.4vw, 72px)',
+              fontSize: 'clamp(36px, 3.8vw, 48px)',
               fontWeight: 400,
-              lineHeight: 0.98,
+              lineHeight: 1.08,
               letterSpacing: '-0.025em',
               color: '#111315',
               margin: '0 0 18px',
             }}
           >
-            Brand
-            <br />
-            Growth
+            One AI Platform. Every Marketing Tool You Need.
           </h2>
 
           <div
@@ -152,7 +150,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
               maxWidth: '310px',
             }}
           >
-            Creating Strong, Consistent Brand Experiences Across Digital And Physical Touchpoints.
+            From launching campaigns to managing leads and tracking results, bring your entire marketing workflow together with Rimjhim.ai.
           </p>
 
           <div
