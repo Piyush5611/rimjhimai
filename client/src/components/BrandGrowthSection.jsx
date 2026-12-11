@@ -68,7 +68,8 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
           className="brand-growth-left"
           style={{
             position: 'sticky',
-            top: '120px',
+            top: '96px',
+            minHeight: 'calc(100vh - 140px)',
             textAlign: 'center',
             display: 'flex',
             flexDirection: 'column',
