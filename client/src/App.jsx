@@ -7,7 +7,6 @@ import IntegrationDiagram from './components/IntegrationDiagram';
 import TrustedBusinesses from './components/TrustedBusinesses';
 import BrandGrowthSection from './components/BrandGrowthSection';
 import SalesFunnelSection from './components/SalesFunnelSection';
-import TryOutSamplesSection from './components/TryOutSamplesSection';
 import PerformanceDashboardSection from './components/PerformanceDashboardSection';
 import ManagementShowcaseSection from './components/ManagementShowcaseSection';
 import PlatformInActionSection from './components/PlatformInActionSection';
@@ -460,14 +459,6 @@ export default function App() {
             stages={funnelStages}
             onBuildFunnel={() => setDemoModal({ open: true, sourceCta: 'request_a_demo' })}
             onSelectStage={(stage) => handleSelectNode({ type: 'funnel', data: stage })}
-          />
-        </RevealSection>
-
-        <RevealSection>
-          <TryOutSamplesSection
-            samples={samples}
-            onSelectSample={(sample) => handleSelectNode({ type: 'sample', data: sample })}
-            onSeeAllSamples={() => handleSelectNode({ type: 'sample', data: samples[0] })}
           />
         </RevealSection>
 
