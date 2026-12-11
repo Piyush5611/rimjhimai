@@ -101,18 +101,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
                 boxShadow: '0 0 0 3px rgba(0, 212, 255, 0.24)',
               }}
             />
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '10.5px',
-                fontWeight: 600,
-                letterSpacing: '0.09em',
-                textTransform: 'uppercase',
-                color: '#0057FF',
-              }}
-            >
-              ✨ THE RIMJHIM.AI ECOSYSTEM
-            </span>
+
           </div>
 
           <h2
@@ -131,13 +120,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
 
           <div
             aria-hidden="true"
-            style={{
-              width: '52px',
-              height: '2.5px',
-              borderRadius: '999px',
-              background: 'linear-gradient(90deg, #0047FF 0%, #00D4FF 100%)',
-              marginBottom: '18px',
-            }}
+
           />
 
           <p
@@ -196,155 +179,155 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
           }}
         >
           {cards.map((card) => (
-              <article
-                key={card.slug}
-                className="brand-growth-card"
-                onClick={() => onSelectCard?.(card)}
+            <article
+              key={card.slug}
+              className="brand-growth-card"
+              onClick={() => onSelectCard?.(card)}
+              style={{
+                position: 'relative',
+                minHeight: '238px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                background: 'linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%)',
+                border: '1px solid #DCE5F2',
+                borderRadius: '18px',
+                padding: '48px 26px 22px',
+                boxShadow:
+                  '0 16px 40px rgba(7, 20, 48, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
+                cursor: 'pointer',
+                transition:
+                  'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
+              }}
+            >
+              {/* Floating Top Deep Navy Pill */}
+              <div
                 style={{
-                  position: 'relative',
-                  minHeight: '238px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  background: 'linear-gradient(180deg, #FFFFFF 0%, #F9FBFF 100%)',
-                  border: '1px solid #DCE5F2',
-                  borderRadius: '18px',
-                  padding: '48px 26px 22px',
+                  position: 'absolute',
+                  top: '-19px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  background: 'linear-gradient(180deg, #0E1F47 0%, #07122B 100%)',
+                  color: '#F8FAFC',
+                  border: '1px solid rgba(0, 212, 255, 0.28)',
+                  borderRadius: '10px',
+                  padding: '9px 20px',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  letterSpacing: '-0.01em',
+                  whiteSpace: 'nowrap',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
                   boxShadow:
-                    '0 16px 40px rgba(7, 20, 48, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.95)',
-                  cursor: 'pointer',
-                  transition:
-                    'transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
+                    '0 10px 24px rgba(7, 20, 48, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
                 }}
               >
-                {/* Floating Top Deep Navy Pill */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: '-19px',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    background: 'linear-gradient(180deg, #0E1F47 0%, #07122B 100%)',
-                    color: '#F8FAFC',
-                    border: '1px solid rgba(0, 212, 255, 0.28)',
-                    borderRadius: '10px',
-                    padding: '9px 20px',
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    letterSpacing: '-0.01em',
-                    whiteSpace: 'nowrap',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '8px',
-                    boxShadow:
-                      '0 10px 24px rgba(7, 20, 48, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: '6px',
-                      height: '6px',
-                      borderRadius: '999px',
-                      backgroundColor: '#00D4FF',
-                      boxShadow: '0 0 8px rgba(0, 212, 255, 0.9)',
-                    }}
-                  />
-                  <span>{card.badge_title}</span>
-                </div>
-
-                {/* Bullet List */}
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    margin: 0,
-                    padding: 0,
-                    display: 'grid',
-                    gap: '12px',
-                  }}
-                >
-                  {[card.bullet_one, card.bullet_two].map((bullet, idx) => (
-                    <li
-                      key={idx}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'flex-start',
-                        gap: '11px',
-                        fontFamily: 'var(--font-sans)',
-                        fontSize: '13.5px',
-                        fontWeight: 500,
-                        lineHeight: 1.5,
-                        color: '#334155',
-                      }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        style={{
-                          width: '6px',
-                          height: '6px',
-                          borderRadius: '999px',
-                          backgroundColor: '#0077FF',
-                          boxShadow: '0 0 0 4px rgba(0, 119, 255, 0.12)',
-                          marginTop: '7px',
-                          flexShrink: 0,
-                        }}
-                      />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Refined Dashed Divider */}
-                <div
+                <span
                   aria-hidden="true"
                   style={{
-                    borderTop: '1px dashed #CBD5E1',
-                    margin: '22px 0 14px',
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '999px',
+                    backgroundColor: '#00D4FF',
+                    boxShadow: '0 0 8px rgba(0, 212, 255, 0.9)',
                   }}
                 />
+                <span>{card.badge_title}</span>
+              </div>
 
-                {/* Learn More Action Footer */}
-                <div
+              {/* Bullet List */}
+              <ul
+                style={{
+                  listStyle: 'none',
+                  margin: 0,
+                  padding: 0,
+                  display: 'grid',
+                  gap: '12px',
+                }}
+              >
+                {[card.bullet_one, card.bullet_two].map((bullet, idx) => (
+                  <li
+                    key={idx}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '11px',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: '13.5px',
+                      fontWeight: 500,
+                      lineHeight: 1.5,
+                      color: '#334155',
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '999px',
+                        backgroundColor: '#0077FF',
+                        boxShadow: '0 0 0 4px rgba(0, 119, 255, 0.12)',
+                        marginTop: '7px',
+                        flexShrink: 0,
+                      }}
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Refined Dashed Divider */}
+              <div
+                aria-hidden="true"
+                style={{
+                  borderTop: '1px dashed #CBD5E1',
+                  margin: '22px 0 14px',
+                }}
+              />
+
+              {/* Learn More Action Footer */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span
                   style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '11px',
+                    fontWeight: 500,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    color: '#475569',
                   }}
                 >
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11px',
-                      fontWeight: 500,
-                      letterSpacing: '0.06em',
-                      textTransform: 'uppercase',
-                      color: '#475569',
-                    }}
-                  >
-                    Learn More
-                  </span>
+                  Learn More
+                </span>
 
-                  <span
-                    className="brand-card-arrow"
-                    style={{
-                      width: '28px',
-                      height: '28px',
-                      borderRadius: '999px',
-                      backgroundColor: '#EBF5FF',
-                      border: '1px solid #CDE5FF',
-                      color: '#0057FF',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      transition:
-                        'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease',
-                    }}
-                  >
-                    <ArrowRight size={13} strokeWidth={2.2} />
-                  </span>
-                </div>
-              </article>
+                <span
+                  className="brand-card-arrow"
+                  style={{
+                    width: '28px',
+                    height: '28px',
+                    borderRadius: '999px',
+                    backgroundColor: '#EBF5FF',
+                    border: '1px solid #CDE5FF',
+                    color: '#0057FF',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition:
+                      'background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease',
+                  }}
+                >
+                  <ArrowRight size={13} strokeWidth={2.2} />
+                </span>
+              </div>
+            </article>
           ))}
         </div>
       </div>

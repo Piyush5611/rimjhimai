@@ -1,4 +1,4 @@
-# Rimjhim.ai — Static React Website
+ Merry Christmas. kya? saala, abhi 12 din # Rimjhim.ai — Static React Website
 
 Pure static React + Vite marketing website (`client/`).
 
