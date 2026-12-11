@@ -56,45 +56,19 @@ export default function SalesFunnelSection({
       >
         {/* Left Copy & CTAs */}
         <div style={{ maxWidth: '430px' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              backgroundColor: '#EBF5FF',
-              border: '1px solid #C7E3FF',
-              borderRadius: '999px',
-              padding: '5px 13px',
-              marginBottom: '18px',
-            }}
-          >
-            <Filter size={12} strokeWidth={2.3} color="#0057FF" />
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                fontWeight: 500,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: '#0057FF',
-              }}
-            >
-              Sales Funnel
-            </span>
-          </div>
 
           <h2
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(36px, 4vw, 48px)',
-              fontWeight: 400,
+              fontWeight: 500,
               lineHeight: 1.08,
               letterSpacing: '-0.025em',
               color: '#111315',
               margin: '0 0 16px',
             }}
           >
-            Turn More Visitors Into Customers.
+            Turn More Visitors Into Customers
           </h2>
 
           <p
