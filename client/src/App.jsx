@@ -153,6 +153,34 @@ const DEFAULT_BRAND_GROWTH = [
     bullet_two: 'Local SEO & Listings',
     details: 'Real-time brand sentiment tracking and local visibility across property portals and maps.',
   },
+  {
+    slug: 'ai-copywriting-creatives',
+    badge_title: 'AI Copy & Creatives',
+    bullet_one: 'High-Converting Ad Hooks',
+    bullet_two: 'Brand-Consistent Visuals',
+    details: 'Generate scroll-stopping ad copy, headlines, and creative variations tailored to your audience.',
+  },
+  {
+    slug: 'lead-scoring-routing',
+    badge_title: 'Lead Scoring & Routing',
+    bullet_one: 'Intent-Based Lead Ranking',
+    bullet_two: 'Instant Sales Team Alerts',
+    details: 'Automatically score incoming leads by budget and intent, then route them to the right rep.',
+  },
+  {
+    slug: 'automated-follow-ups',
+    badge_title: 'Automated Follow-Ups',
+    bullet_one: 'Multi-Step Drip Sequences',
+    bullet_two: 'Zero Lead Leakage',
+    details: 'Keep every prospect warm with timely WhatsApp and email follow-ups triggered by user actions.',
+  },
+  {
+    slug: 'roi-analytics-hub',
+    badge_title: 'ROI & Analytics Hub',
+    bullet_one: 'Cross-Channel Attribution',
+    bullet_two: 'Real-Time CPL & ROAS',
+    details: 'Unified performance dashboard showing exact cost per lead, conversion rates, and campaign ROI.',
+  },
 ];
 
 const DEFAULT_FUNNEL_STAGES = [
@@ -420,12 +448,10 @@ export default function App() {
 
         <TrustedBusinesses businesses={trustedBusinesses} />
 
-        <RevealSection>
-          <BrandGrowthSection
-            cards={brandGrowthCards}
-            onSelectCard={(card) => handleSelectNode({ type: 'brandGrowth', data: card })}
-          />
-        </RevealSection>
+        <BrandGrowthSection
+          cards={brandGrowthCards}
+          onSelectCard={(card) => handleSelectNode({ type: 'brandGrowth', data: card })}
+        />
 
         <RevealSection>
           <SalesFunnelSection

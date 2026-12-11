@@ -14,7 +14,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
         background: 'linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 52%, #FFFFFF 100%)',
         padding: '96px 24px 108px',
         position: 'relative',
-        overflow: 'hidden',
+        overflowX: 'clip',
       }}
     >
       {/* Subtle architectural dot-grid & radial blue-cyan aura */}
@@ -57,21 +57,24 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
           margin: '0 auto',
           display: 'grid',
           gridTemplateColumns: 'minmax(0, 0.74fr) minmax(0, 1.26fr)',
-          alignItems: 'center',
+          alignItems: 'start',
           gap: '52px',
           position: 'relative',
           zIndex: 1,
         }}
       >
-        {/* Left Centered Title + Tagline */}
+        {/* Left Centered Title + Tagline (Sticky while right cards scroll) */}
         <div
+          className="brand-growth-left"
           style={{
+            position: 'sticky',
+            top: '120px',
             textAlign: 'center',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '12px 8px',
+            padding: '24px 8px',
           }}
         >
           <div
