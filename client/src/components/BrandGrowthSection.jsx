@@ -82,16 +82,38 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '7px',
-              backgroundColor: '#EBF5FF',
-              border: '1px solid #C7E3FF',
-              borderRadius: '999px',
-              padding: '5px 14px',
+              gap: '8px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              borderRadius: '8px',
+              padding: '6px 14px',
               marginBottom: '20px',
-              boxShadow: '0 2px 10px rgba(0, 87, 255, 0.06)',
+              boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
             }}
           >
-
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="rimjhimSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FF7A45" />
+                  <stop offset="100%" stopColor="#FF2E63" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"
+                fill="url(#rimjhimSparkleGrad)"
+              />
+            </svg>
+            <span
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                letterSpacing: '0.01em',
+                color: '#0F172A',
+              }}
+            >
+              The Rimjhim.ai Ecosystem
+            </span>
           </div>
 
           <h2
@@ -127,35 +149,7 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
             From running ads and managing social media to converting WhatsApp conversations into customers — Rimjhim.ai brings your entire marketing journey together in one intelligent platform.
           </p>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '8px',
-              maxWidth: '300px',
-            }}
-          >
-            {['360° Touchpoints', 'Unified Identity', 'AI-Guided', 'Omnichannel'].map((tag) => (
-              <span
-                key={tag}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  fontWeight: 500,
-                  letterSpacing: '0.05em',
-                  color: '#1E293B',
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #DCE6F5',
-                  borderRadius: '999px',
-                  padding: '5px 11px',
-                  boxShadow: '0 2px 8px rgba(0, 71, 255, 0.04)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          
 
           <div
             style={{
