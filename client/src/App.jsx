@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import LegalPage from './components/LegalPage';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import IntegrationDiagram from './components/IntegrationDiagram';
@@ -319,6 +320,29 @@ export default function App() {
 
   const [demoModal, setDemoModal] = useState({ open: false, sourceCta: 'request_a_demo' });
   const [inspectorOpen, setInspectorOpen] = useState(false);
+  const [legalPage, setLegalPage] = useState(() => {
+    const h = window.location.hash;
+    if (h === '#/privacy-policy') return 'privacy';
+    if (h === '#/terms-and-conditions') return 'terms';
+    return null;
+  });
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const h = window.location.hash;
+      if (h === '#/privacy-policy') {
+        setLegalPage('privacy');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (h === '#/terms-and-conditions') {
+        setLegalPage('terms');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setLegalPage(null);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
   const [selectedNode, setSelectedNode] = useState(null);
 
   const handleSelectNode = (node) => {
@@ -362,7 +386,16 @@ export default function App() {
       />
 
       <main style={{ paddingTop: '74px' }}>
-        <HeroSection
+        {legalPage ? (
+          <LegalPage
+            type={legalPage}
+            onBack={() => {
+              window.location.hash = '';
+            }}
+          />
+        ) : (
+          <>
+            <HeroSection
           onRequestDemo={(source) => setDemoModal({ open: true, sourceCta: source })}
         />
 
@@ -427,6 +460,8 @@ export default function App() {
         <RevealSection>
           <TestimonialsSection testimonials={testimonials} />
         </RevealSection>
+          </>
+        )}
 
         <RevealSection>
           <TrialFooterSection

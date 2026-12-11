@@ -142,7 +142,7 @@ const FOOTER_COLUMNS = [
       { label: 'About Us', href: '#top' },
       { label: 'Customers', href: '#testimonials' },
       { label: 'Book a Demo', href: '#free-trial' },
-      { label: 'Privacy Policy', href: '#top' },
+      { label: 'Privacy Policy', href: '#/privacy-policy' },
     ],
   },
 ];
@@ -535,8 +535,8 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
           >
             <span>© 2026 Rimjhim.ai. All rights reserved.</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
-              <a href="#top">Terms of Service</a>
-              <a href="#top">Privacy Policy</a>
+              <a href="#/terms-and-conditions">Terms &amp; Conditions</a>
+              <a href="#/privacy-policy">Privacy Policy</a>
               <a href="#top">Cookie Policy</a>
             </div>
           </div>
