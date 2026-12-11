@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-export default function BrandGrowthSection({ cards = [], onSelectCard }) {
+export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDemo, onStartFree }) {
   if (!cards.length) return null;
 
   return (
@@ -127,7 +127,89 @@ export default function BrandGrowthSection({ cards = [], onSelectCard }) {
             From running ads and managing social media to converting WhatsApp conversations into customers — Rimjhim.ai brings your entire marketing journey together in one intelligent platform.
           </p>
 
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              gap: '8px',
+              maxWidth: '300px',
+            }}
+          >
+            {['360° Touchpoints', 'Unified Identity', 'AI-Guided', 'Omnichannel'].map((tag) => (
+              <span
+                key={tag}
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '10px',
+                  fontWeight: 500,
+                  letterSpacing: '0.05em',
+                  color: '#1E293B',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #DCE6F5',
+                  borderRadius: '999px',
+                  padding: '5px 11px',
+                  boxShadow: '0 2px 8px rgba(0, 71, 255, 0.04)',
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '12px',
+              marginTop: '24px',
+            }}
+          >
+            <button
+              type="button"
+              onClick={onStartFree}
+              style={{
+                backgroundColor: '#071430',
+                color: '#FFFFFF',
+                border: '1px solid #071430',
+                borderRadius: '10px',
+                padding: '11px 20px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11.5px',
+                fontWeight: 600,
+                letterSpacing: '0.07em',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                boxShadow: '0 8px 20px rgba(7, 20, 48, 0.14)',
+              }}
+            >
+              <span>GET STARTED FREE</span>
+              <ArrowRight size={14} />
+            </button>
+
+            <button
+              type="button"
+              onClick={onBookDemo}
+              style={{
+                backgroundColor: '#FFFFFF',
+                color: '#071430',
+                border: '1px solid #CBD5E1',
+                borderRadius: '10px',
+                padding: '11px 20px',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11.5px',
+                fontWeight: 600,
+                letterSpacing: '0.07em',
+                cursor: 'pointer',
+              }}
+            >
+              GET A DEMO
+            </button>
+          </div>
         </div>
 
         {/* Right 2x2 Cards Grid */}

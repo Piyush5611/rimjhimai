@@ -451,6 +451,8 @@ export default function App() {
         <BrandGrowthSection
           cards={brandGrowthCards}
           onSelectCard={(card) => handleSelectNode({ type: 'brandGrowth', data: card })}
+          onBookDemo={() => setDemoModal({ open: true, sourceCta: 'book_a_demo' })}
+          onStartFree={() => setDemoModal({ open: true, sourceCta: 'request_a_demo' })}
         />
 
         <RevealSection>
