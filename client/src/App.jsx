@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LegalPage from './components/LegalPage';
+import NotFoundPage from './components/NotFoundPage';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import IntegrationDiagram from './components/IntegrationDiagram';
@@ -320,24 +321,26 @@ export default function App() {
 
   const [demoModal, setDemoModal] = useState({ open: false, sourceCta: 'request_a_demo' });
   const [inspectorOpen, setInspectorOpen] = useState(false);
-  const [legalPage, setLegalPage] = useState(() => {
+  const resolveRoute = () => {
+    const path = window.location.pathname;
+    if (path !== '/' && path !== '/index.html') {
+      return 'not-found';
+    }
     const h = window.location.hash;
     if (h === '#/privacy-policy') return 'privacy';
     if (h === '#/terms-and-conditions') return 'terms';
-    return null;
-  });
+    if (h === '' || h === '#' || h === '#top') return 'home';
+    return 'not-found';
+  };
+
+  const [route, setRoute] = useState(resolveRoute);
 
   useEffect(() => {
     const onHashChange = () => {
-      const h = window.location.hash;
-      if (h === '#/privacy-policy') {
-        setLegalPage('privacy');
+      const next = resolveRoute();
+      setRoute(next);
+      if (next === 'privacy' || next === 'terms' || next === 'not-found') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else if (h === '#/terms-and-conditions') {
-        setLegalPage('terms');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        setLegalPage(null);
       }
     };
     window.addEventListener('hashchange', onHashChange);
@@ -386,9 +389,16 @@ export default function App() {
       />
 
       <main style={{ paddingTop: '74px' }}>
-        {legalPage ? (
+        {route === 'not-found' ? (
+          <NotFoundPage
+            onGoHome={() => {
+              window.history.replaceState(null, '', '/');
+              setRoute('home');
+            }}
+          />
+        ) : route === 'privacy' || route === 'terms' ? (
           <LegalPage
-            type={legalPage}
+            type={route}
             onBack={() => {
               window.location.hash = '';
             }}
