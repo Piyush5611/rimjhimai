@@ -253,6 +253,12 @@ a {
     grid-template-columns: 1fr !important;
     gap: 36px !important;
   }
+
+  .brand-growth-left {
+    position: static !important;
+    min-height: auto !important;
+    padding: 0 !important;
+  }
 }
 
 /* Tablet & Mobile Nav / Diagram Breakpoint (<= 880px) */
