@@ -3,7 +3,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { RimjhimLogo } from './BrandLogos';
 
 const NAV_DROPDOWNS = {
-  PRODUCT: [
+  SOLUTIONS: [
     {
       title: 'Brand Growth Ecosystem',
       desc: 'Social, ads, WhatsApp sync, and reputation in one place.',
@@ -11,7 +11,7 @@ const NAV_DROPDOWNS = {
     },
     {
       title: 'AI Sales Funnel',
-      desc: 'Turn visitors into loyal customers across 4 automated stages.',
+      desc: 'Turn visitors into customers across 4 automated stages.',
       targetId: '#sales-funnel',
     },
     {
@@ -19,29 +19,27 @@ const NAV_DROPDOWNS = {
       desc: 'Live KPIs, funnel drop-off, and attribution reporting.',
       targetId: '#dashboard',
     },
-  ],
-  SOLUTIONS: [
     {
       title: 'Platform in Action',
       desc: 'AI ad builder, CRM lead tracking, and WhatsApp AI chat.',
       targetId: '#platform-in-action',
     },
+  ],
+  INDUSTRIES: [
+    {
+      title: 'Real Estate & Developers',
+      desc: 'Capture leads, schedule site visits, and automate follow-ups.',
+      targetId: '#platform-in-action',
+    },
+    {
+      title: 'Agencies & Growth Teams',
+      desc: 'Launch and manage Meta & Google Ads via WhatsApp.',
+      targetId: '#brand-growth',
+    },
     {
       title: 'Customer Stories',
-      desc: 'See how real estate teams 3X their site visits.',
+      desc: 'See how businesses 3X their conversions with Rimjhim.ai.',
       targetId: '#testimonials',
-    },
-  ],
-  RESOURCES: [
-    {
-      title: 'AI Workflow Samples',
-      desc: 'Explore live site visit scheduler and ad generator templates.',
-      targetId: '#samples',
-    },
-    {
-      title: 'Live Observability Inspector',
-      desc: 'Inspect connector latency, bottlenecks, and DB status.',
-      targetId: null,
     },
   ],
 };
@@ -138,7 +136,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           }}
           className="desktop-nav"
         >
-          {['PRODUCT', 'SOLUTIONS', 'RESOURCES'].map((item) => {
+          {['SOLUTIONS', 'INDUSTRIES'].map((item) => {
             const isOpen = openMenu === item;
             return (
               <div key={item} style={{ position: 'relative' }}>
@@ -239,7 +237,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
 
           <button
             type="button"
-            onClick={onToggleInspector}
+            onClick={() => onBookDemo('book_a_demo')}
             style={{
               background: 'transparent',
               border: 'none',
@@ -249,9 +247,30 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               fontWeight: 500,
               letterSpacing: '0.08em',
               color: '#4B5563',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
             }}
           >
-            DEVELOPERS
+            BECOME PARTNER
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onBookDemo('request_a_demo')}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: '4px 2px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '11px',
+              fontWeight: 500,
+              letterSpacing: '0.08em',
+              color: '#4B5563',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            PRICINGS
           </button>
         </nav>
 
@@ -351,7 +370,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
             gap: '8px',
           }}
         >
-          {['PRODUCT', 'SOLUTIONS', 'RESOURCES', 'DEVELOPERS'].map((label) => (
+          {['SOLUTIONS', 'INDUSTRIES', 'BECOME PARTNER', 'PRICINGS'].map((label) => (
             <button
               key={label}
               type="button"
