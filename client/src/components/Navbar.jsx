@@ -166,14 +166,15 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           }}
           className="desktop-nav"
         >
-          {['SOLUTIONS', 'INDUSTRIES'].map((item) => {
+          {['Solutions', 'Industries'].map((item) => {
             const isOpen = openMenu === item;
+            const menuKey = item.toUpperCase();
             return (
               <div
                 key={item}
                 style={{ position: 'relative' }}
-                onMouseEnter={() => item === 'INDUSTRIES' && setOpenMenu('INDUSTRIES')}
-                onMouseLeave={() => item === 'INDUSTRIES' && setOpenMenu(null)}
+                onMouseEnter={() => item === 'Industries' && setOpenMenu('Industries')}
+                onMouseLeave={() => item === 'Industries' && setOpenMenu(null)}
               >
                 <button
                   type="button"
@@ -219,7 +220,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                       zIndex: 50,
                     }}
                   >
-                    {NAV_DROPDOWNS[item].map((entry) => {
+                    {NAV_DROPDOWNS[menuKey].map((entry) => {
                       const EntryIcon = entry.icon;
                       return (
                         <button
@@ -227,7 +228,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                           type="button"
                           onClick={() => {
                             setOpenMenu(null);
-                            if (item === 'INDUSTRIES') {
+                            if (item === 'Industries') {
                               window.location.hash = '#/industries';
                             } else if (entry.targetId) {
                               document
@@ -315,7 +316,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               whiteSpace: 'nowrap',
             }}
           >
-            BECOME PARTNER
+            Become Partner
           </button>
 
           <button
@@ -336,7 +337,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               whiteSpace: 'nowrap',
             }}
           >
-            PRICINGS
+            Pricings
           </button>
         </nav>
 
@@ -373,7 +374,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               e.currentTarget.style.borderColor = '#CBD5E1';
             }}
           >
-            LOGIN
+            Login
           </a>
 
           <button
@@ -400,7 +401,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               e.currentTarget.style.backgroundColor = '#071430';
             }}
           >
-            START FREE TRIAL
+            Start Free Trial
           </button>
 
           <button
@@ -437,11 +438,11 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           }}
         >
           {[
-            { label: 'SOLUTIONS', hash: '#/solutions' },
-            { label: 'INDUSTRIES', hash: '#/industries' },
-            { label: 'BECOME PARTNER', hash: '#/become-partner' },
-            { label: 'PRICINGS', hash: '#/pricing' },
-            { label: 'CONTACT US', hash: '#/contact-us' },
+            { label: 'Solutions', hash: '#/solutions' },
+            { label: 'Industries', hash: '#/industries' },
+            { label: 'Become Partner', hash: '#/become-partner' },
+            { label: 'Pricings', hash: '#/pricing' },
+            { label: 'Contact Us', hash: '#/contact-us' },
           ].map((item) => (
             <button
               key={item.label}
@@ -489,7 +490,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               display: 'block',
             }}
           >
-            LOGIN
+            Login
           </a>
         </div>
       )}
