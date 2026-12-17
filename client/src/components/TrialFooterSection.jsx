@@ -409,7 +409,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                     fontFamily: 'var(--font-sans)',
                     fontSize: '13px',
                     fontWeight: 700,
-                    color: '#0F172A',
+                    color: '#FFFFFF',
                     marginBottom: '14px',
                   }}
                 >
@@ -448,7 +448,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                   fontFamily: 'var(--font-sans)',
                   fontSize: '13px',
                   fontWeight: 700,
-                  color: '#0F172A',
+                  color: '#FFFFFF',
                   marginBottom: '8px',
                 }}
               >
@@ -481,7 +481,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                     borderRadius: '8px',
                     padding: '9px 12px',
                     fontSize: '12.5px',
-                    color: '#0F172A',
+                    color: '#FFFFFF',
                     outline: 'none',
                   }}
                 />
@@ -533,7 +533,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
               flexWrap: 'wrap',
               gap: '12px',
               fontSize: '12px',
-              color: '#64748B',
+              color: '#CBD5E1',
             }}
           >
             <span>© 2026 Rimjhim.ai. All rights reserved.</span>
