@@ -263,7 +263,8 @@ a {
 
 /* Tablet & Mobile Nav / Diagram Breakpoint (<= 880px) */
 @media (max-width: 880px) {
-  .desktop-nav {
+  .desktop-nav,
+  .navbar-login {
     display: none !important;
   }
 
