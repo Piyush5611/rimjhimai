@@ -54,34 +54,49 @@ const SOLUTIONS_LIST = [
 
 const INDUSTRIES_LIST = [
   {
-    title: 'Real Estate & Developers',
-    desc: 'Capture property enquiries from Meta & Google Ads, qualify budgets on WhatsApp, share floor plans, and book site visits 3X faster.',
-    metric: '3X More Site Visits',
+    title: 'All Industries',
+    desc: 'Explore industry-wise AI marketing, WhatsApp lead qualification, and automated campaign workflows.',
+    metric: 'Industry-wise Use Cases',
   },
   {
-    title: 'E-commerce & D2C Brands',
-    desc: 'Launch high-converting product ads, recover abandoned carts on WhatsApp, and track ROAS across every campaign.',
-    metric: '42% Lower CPL',
-  },
-  {
-    title: 'Marketing Agencies',
-    desc: 'Manage multiple client ad accounts, automate client reporting, and scale campaign delivery without extra headcount.',
-    metric: '10+ Hrs Saved / Week',
-  },
-  {
-    title: 'Education & Coaching',
+    title: 'Education',
     desc: 'Automate student enquiry handling, share course brochures, and book counseling calls 24/7 via WhatsApp AI.',
-    metric: '24/7 Instant Replies',
+    metric: 'Edtech, Coaches, Institutes',
   },
   {
-    title: 'Healthcare & Clinics',
+    title: 'E-commerce',
+    desc: 'Launch high-converting product ads, recover abandoned carts on WhatsApp, and track ROAS across every campaign.',
+    metric: 'Brands & D2C',
+  },
+  {
+    title: 'Finance & Insurance',
+    desc: 'Qualify loan, insurance, and investment leads automatically while keeping every customer interaction compliant.',
+    metric: 'Fintech, Banking & more',
+  },
+  {
+    title: 'Healthcare',
     desc: 'Run local awareness ads, answer patient FAQs automatically, and confirm clinic appointments in seconds.',
-    metric: '2.5X Bookings',
+    metric: 'Appointment Booking, Hospitals',
   },
   {
-    title: 'Home Services & Interiors',
-    desc: 'Generate qualified local leads, collect project requirements on chat, and route them straight to your sales team.',
-    metric: 'Zero Missed Leads',
+    title: 'Automobile',
+    desc: 'Capture showroom enquiries from Meta & Google Ads, share model specs, and book test drives instantly.',
+    metric: 'Book Test Drive, Sell Faster',
+  },
+  {
+    title: 'Real Estate',
+    desc: 'Capture property enquiries, qualify buyer budgets on WhatsApp, share floor plans, and book site visits 3X faster.',
+    metric: 'Developers, Brokers, Coworking',
+  },
+  {
+    title: 'IT Services & Internet',
+    desc: 'Generate qualified B2B leads, showcase your software or agency services, and route demos straight to sales.',
+    metric: 'Showcase your services',
+  },
+  {
+    title: 'Events & Webinar',
+    desc: 'Promote upcoming webinars and live events with AI ads and send automated WhatsApp reminders to boost attendance.',
+    metric: 'Boost Attendance',
   },
 ];
 

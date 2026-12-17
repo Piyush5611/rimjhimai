@@ -1,5 +1,22 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Building2, ChevronDown, Handshake, Layers, Menu, Tag, X } from 'lucide-react';
+import {
+  Building2,
+  Calendar,
+  Car,
+  ChevronDown,
+  DollarSign,
+  GraduationCap,
+  Handshake,
+  Home,
+  Layers,
+  Menu,
+  PlusSquare,
+  RefreshCw,
+  ShoppingCart,
+  Tag,
+  Wifi,
+  X,
+} from 'lucide-react';
 import { RimjhimLogo } from './BrandLogos';
 
 const NAV_DROPDOWNS = {
@@ -26,21 +43,15 @@ const NAV_DROPDOWNS = {
     },
   ],
   INDUSTRIES: [
-    {
-      title: 'Real Estate & Developers',
-      desc: 'Capture leads, schedule site visits, and automate follow-ups.',
-      targetId: '#platform-in-action',
-    },
-    {
-      title: 'Agencies & Growth Teams',
-      desc: 'Launch and manage Meta & Google Ads via WhatsApp.',
-      targetId: '#brand-growth',
-    },
-    {
-      title: 'Customer Stories',
-      desc: 'See how businesses 3X their conversions with Rimjhim.ai.',
-      targetId: '#testimonials',
-    },
+    { title: 'All Industries', desc: 'Industry-wise Use Cases', icon: RefreshCw },
+    { title: 'Education', desc: 'Edtech, Coaches, Institutes', icon: GraduationCap },
+    { title: 'E-commerce', desc: 'Brands & D2C', icon: ShoppingCart },
+    { title: 'Finance & Insurance', desc: 'Fintech, Banking & more', icon: DollarSign },
+    { title: 'Healthcare', desc: 'Appointment Booking, Hospitals', icon: PlusSquare },
+    { title: 'Automobile', desc: 'Book Test Drive, Sell Faster', icon: Car },
+    { title: 'Real Estate', desc: 'Developers, Brokers, Coworking', icon: Home },
+    { title: 'IT Services & Internet', desc: 'Showcase your services', icon: Wifi },
+    { title: 'Events & Webinar', desc: 'Boost Attendance', icon: Calendar },
   ],
 };
 
@@ -158,7 +169,12 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           {['SOLUTIONS', 'INDUSTRIES'].map((item) => {
             const isOpen = openMenu === item;
             return (
-              <div key={item} style={{ position: 'relative' }}>
+              <div
+                key={item}
+                style={{ position: 'relative' }}
+                onMouseEnter={() => item === 'INDUSTRIES' && setOpenMenu('INDUSTRIES')}
+                onMouseLeave={() => item === 'INDUSTRIES' && setOpenMenu(null)}
+              >
                 <button
                   type="button"
                   onClick={() => setOpenMenu(isOpen ? null : item)}
@@ -203,51 +219,78 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                       zIndex: 50,
                     }}
                   >
-                    {NAV_DROPDOWNS[item].map((entry) => (
-                      <button
-                        key={entry.title}
-                        type="button"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          if (entry.targetId) {
-                            document
-                              .querySelector(entry.targetId)
-                              ?.scrollIntoView({ behavior: 'smooth' });
-                          } else {
-                            onToggleInspector();
-                          }
-                        }}
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          background: 'transparent',
-                          border: 'none',
-                          borderRadius: '6px',
-                          padding: '10px 12px',
-                          display: 'block',
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = '#F8FAFC';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = 'transparent';
-                        }}
-                      >
-                        <div
+                    {NAV_DROPDOWNS[item].map((entry) => {
+                      const EntryIcon = entry.icon;
+                      return (
+                        <button
+                          key={entry.title}
+                          type="button"
+                          onClick={() => {
+                            setOpenMenu(null);
+                            if (item === 'INDUSTRIES') {
+                              window.location.hash = '#/industries';
+                            } else if (entry.targetId) {
+                              document
+                                .querySelector(entry.targetId)
+                                ?.scrollIntoView({ behavior: 'smooth' });
+                            } else {
+                              onToggleInspector();
+                            }
+                          }}
                           style={{
-                            fontSize: '13px',
-                            fontWeight: 600,
-                            color: '#111827',
-                            marginBottom: '2px',
+                            width: '100%',
+                            textAlign: 'left',
+                            background: 'transparent',
+                            border: 'none',
+                            borderRadius: '6px',
+                            padding: '8px 10px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            cursor: 'pointer',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.backgroundColor = '#F1F5F9';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.backgroundColor = 'transparent';
                           }}
                         >
-                          {entry.title}
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#6B7280', lineHeight: 1.4 }}>
-                          {entry.desc}
-                        </div>
-                      </button>
-                    ))}
+                          {EntryIcon && (
+                            <span
+                              style={{
+                                width: '28px',
+                                height: '28px',
+                                borderRadius: '7px',
+                                backgroundColor: '#EFF6FF',
+                                color: '#0066FF',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                flexShrink: 0,
+                              }}
+                            >
+                              <EntryIcon size={15} />
+                            </span>
+                          )}
+                          <div>
+                            <div
+                              style={{
+                                fontSize: '13px',
+                                fontWeight: 600,
+                                color: '#071430',
+                                marginBottom: '1px',
+                              }}
+                            >
+                              {entry.title}
+                            </div>
+                            <div style={{ fontSize: '11.5px', color: '#64748B', lineHeight: 1.35 }}>
+                              {entry.desc}
+                            </div>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
