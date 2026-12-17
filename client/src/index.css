@@ -291,7 +291,7 @@ a {
   }
 
   .mobile-menu-btn {
-    display: inline-flex !important;
+    display: none !important;
   }
 
   .mobile-bottom-nav {
