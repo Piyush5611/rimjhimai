@@ -233,7 +233,21 @@ a {
 
   .platform-action-grid {
     grid-template-columns: 1fr !important;
-    gap: 36px !important;
+    gap: 32px !important;
+  }
+
+  .platform-cards-row {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .platform-cards-row .tilt-left,
+  .platform-cards-row .tilt-right {
+    transform: none !important;
+  }
+
+  .platform-backdrop {
+    padding: 16px !important;
   }
 
   .footer-main-grid {
