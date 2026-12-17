@@ -46,16 +46,20 @@ const FEATURE_CHIPS = [
   {
     label: 'Google Sheet',
     renderIcon: () => (
-      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
-        <ConnectorLogo slug="google-sheet" />
-      </span>
+      <img
+        src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png"
+        alt="Google Sheet"
+        width={15}
+        height={15}
+        style={{ display: 'block', objectFit: 'contain' }}
+      />
     ),
   },
   {
     label: 'Slack',
     renderIcon: () => (
       <img
-        src="https://cdn.simpleicons.org/slack"
+        src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"
         alt="Slack"
         width={15}
         height={15}
@@ -66,9 +70,13 @@ const FEATURE_CHIPS = [
   {
     label: 'WhatsApp',
     renderIcon: () => (
-      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
-        <ConnectorLogo slug="whatsapp" />
-      </span>
+      <img
+        src="https://cdn.simpleicons.org/whatsapp/25D366"
+        alt="WhatsApp"
+        width={15}
+        height={15}
+        style={{ display: 'block', objectFit: 'contain' }}
+      />
     ),
   },
 ];
