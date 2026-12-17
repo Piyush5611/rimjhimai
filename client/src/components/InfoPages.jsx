@@ -120,6 +120,19 @@ const PARTNER_TIERS = [
 
 const PRICING_PLANS = [
   {
+    name: 'Free',
+    monthly: 0,
+    desc: 'Try Rimjhim AI with essential tools to launch your first campaign and capture leads.',
+    features: [
+      '1 Ad Account Connection',
+      'Basic WhatsApp AI Assistant',
+      'Up to 100 Leads / month',
+      'Google Sheet Lead Sync',
+      'Email Support',
+    ],
+    popular: false,
+  },
+  {
     name: 'Starter',
     monthly: 2999,
     desc: 'For solo founders and small businesses starting with AI-powered ads & WhatsApp leads.',
