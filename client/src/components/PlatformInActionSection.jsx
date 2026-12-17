@@ -141,7 +141,7 @@ export default function PlatformInActionSection({
   return (
     <section
       id="platform-in-action"
-      aria-label="See Rimjhim.ai in Action"
+      aria-label="Complete Journey from Ads to Customers"
       className="section-pad"
       style={{
         width: '100%',
@@ -212,7 +212,7 @@ export default function PlatformInActionSection({
           <h2
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(34px, 3.8vw, 46px)',
+              fontSize: 'clamp(28px, 2.9vw, 38px)',
               fontWeight: 400,
               lineHeight: 1.09,
               letterSpacing: '-0.025em',
@@ -220,9 +220,9 @@ export default function PlatformInActionSection({
               margin: '0 0 14px',
             }}
           >
-            See Rimjhim.ai
+            Complete Journey
             <br />
-            in Action
+            from Ads to Customers
           </h2>
 
           <p
