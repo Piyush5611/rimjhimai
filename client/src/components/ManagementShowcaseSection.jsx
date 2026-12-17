@@ -12,71 +12,65 @@ import {
   Send,
   Settings,
 } from 'lucide-react';
-
-const GoogleAdsChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M3.3 17.5L9.8 6.2a2.2 2.2 0 0 1 3.8 2.2L7.1 19.7a2.2 2.2 0 0 1-3.8-2.2z" fill="#FBBC04" />
-    <path d="M14.2 6.2l6.5 11.3a2.2 2.2 0 0 1-3.8 2.2L10.4 8.4a2.2 2.2 0 0 1 3.8-2.2z" fill="#4285F4" />
-    <circle cx="5.2" cy="18.6" r="2.2" fill="#34A853" />
-  </svg>
-);
-
-const MetaAdsChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path
-      d="M7.2 7.5c-2.6 0-4.4 2.2-4.4 4.8 0 2.7 1.8 4.7 4.2 4.7 1.9 0 3.2-1.2 4.9-3.9l.8-1.3c1.6-2.5 2.7-3.5 4.2-3.5 1.8 0 3 1.4 3 3.7 0 2.4-1.3 4-3.2 4-1.4 0-2.4-.8-3.6-2.6"
-      stroke="#0081FB"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-
-const ZohoCrmChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="2.5" y="5.5" width="9" height="9" rx="2" fill="#E42527" />
-    <rect x="8.5" y="9.5" width="9" height="9" rx="2" fill="#226DB4" />
-    <rect x="12.5" y="4.5" width="9" height="9" rx="2" fill="#F9B21D" />
-  </svg>
-);
-
-const GoogleSheetChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="4" y="3" width="16" height="18" rx="2.5" fill="#0F9D58" />
-    <path d="M8 9h8M8 13h8M8 17h8M12 9v8" stroke="#FFFFFF" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-
-const SlackChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M9.5 3.5a1.5 1.5 0 0 0-3 0v4.5h1.5a1.5 1.5 0 0 0 1.5-1.5V3.5z" fill="#36C5F0" />
-    <path d="M3.5 9.5a1.5 1.5 0 0 0 0 3h4.5V11A1.5 1.5 0 0 0 6.5 9.5H3.5z" fill="#36C5F0" />
-    <path d="M14.5 20.5a1.5 1.5 0 0 0 3 0V16H16a1.5 1.5 0 0 0-1.5 1.5v3z" fill="#ECB22E" />
-    <path d="M20.5 14.5a1.5 1.5 0 0 0 0-3H16V13a1.5 1.5 0 0 0 1.5 1.5h3z" fill="#ECB22E" />
-    <path d="M20.5 9.5a1.5 1.5 0 0 0 0-3H16V8a1.5 1.5 0 0 0 1.5 1.5h3z" fill="#2EB67D" />
-    <path d="M14.5 3.5a1.5 1.5 0 0 0-3 0V8H13a1.5 1.5 0 0 0 1.5-1.5V3.5z" fill="#2EB67D" />
-    <path d="M3.5 14.5a1.5 1.5 0 0 0 0 3H8V16a1.5 1.5 0 0 0-1.5-1.5H3.5z" fill="#E01E5A" />
-    <path d="M9.5 20.5a1.5 1.5 0 0 0 3 0V16H11a1.5 1.5 0 0 0-1.5 1.5v3z" fill="#E01E5A" />
-  </svg>
-);
-
-const WhatsAppChipIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <circle cx="12" cy="12" r="9.5" fill="#25D366" />
-    <path
-      d="M9.3 8.4c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.7-.4s-1.8-.9-2.1-1c-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.7 0-.4-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.2-.7.2-.2.3-.4.5-.6.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.6-1.6-.9-2.1z"
-      fill="#FFFFFF"
-    />
-  </svg>
-);
+import { ConnectorLogo } from './BrandLogos';
 
 const FEATURE_CHIPS = [
-  { label: 'Google Ads', icon: GoogleAdsChipIcon },
-  { label: 'Meta Ads', icon: MetaAdsChipIcon },
-  { label: 'Zoho CRM', icon: ZohoCrmChipIcon },
-  { label: 'Google Sheet', icon: GoogleSheetChipIcon },
-  { label: 'Slack', icon: SlackChipIcon },
-  { label: 'WhatsApp', icon: WhatsAppChipIcon },
+  {
+    label: 'Google Ads',
+    renderIcon: () => (
+      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
+        <ConnectorLogo slug="google-ads" />
+      </span>
+    ),
+  },
+  {
+    label: 'Meta Ads',
+    renderIcon: () => (
+      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
+        <ConnectorLogo slug="meta-ads" />
+      </span>
+    ),
+  },
+  {
+    label: 'Zoho CRM',
+    renderIcon: () => (
+      <img
+        src="https://cdn.simpleicons.org/zoho/E42527"
+        alt="Zoho CRM"
+        width={15}
+        height={15}
+        style={{ display: 'block', objectFit: 'contain' }}
+      />
+    ),
+  },
+  {
+    label: 'Google Sheet',
+    renderIcon: () => (
+      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
+        <ConnectorLogo slug="google-sheet" />
+      </span>
+    ),
+  },
+  {
+    label: 'Slack',
+    renderIcon: () => (
+      <img
+        src="https://cdn.simpleicons.org/slack"
+        alt="Slack"
+        width={15}
+        height={15}
+        style={{ display: 'block', objectFit: 'contain' }}
+      />
+    ),
+  },
+  {
+    label: 'WhatsApp',
+    renderIcon: () => (
+      <span style={{ display: 'inline-flex', transform: 'scale(0.62)', width: '15px', height: '15px', alignItems: 'center', justifyContent: 'center' }}>
+        <ConnectorLogo slug="whatsapp" />
+      </span>
+    ),
+  },
 ];
 
 const PROJECT_ROWS = [
@@ -588,31 +582,28 @@ function FeatureCopyBlock({ title, onExplore }) {
       >
         {[FEATURE_CHIPS.slice(0, 3), FEATURE_CHIPS.slice(3)].map((row, rowIdx) => (
           <div key={rowIdx} style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-            {row.map((chip) => {
-              const Icon = chip.icon;
-              return (
-                <span
-                  key={chip.label}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '999px',
-                    padding: '6px 13px',
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '12px',
-                    fontWeight: 500,
-                    color: '#1E293B',
-                    boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
-                  }}
-                >
-                  <Icon />
-                  <span>{chip.label}</span>
-                </span>
-              );
-            })}
+            {row.map((chip) => (
+              <span
+                key={chip.label}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '7px',
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '999px',
+                  padding: '6px 13px',
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '12px',
+                  fontWeight: 500,
+                  color: '#1E293B',
+                  boxShadow: '0 2px 6px rgba(15, 23, 42, 0.03)',
+                }}
+              >
+                {chip.renderIcon()}
+                <span>{chip.label}</span>
+              </span>
+            ))}
           </div>
         ))}
       </div>
