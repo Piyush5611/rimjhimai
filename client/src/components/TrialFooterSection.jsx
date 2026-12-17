@@ -113,7 +113,7 @@ const FOOTER_COLUMNS = [
     title: 'Product',
     links: [
       { label: 'Features', href: '#brand-growth' },
-      { label: 'Pricing', href: '#free-trial' },
+      { label: 'Pricing', href: '#/pricing' },
       { label: 'Integrations', href: '#top' },
       { label: 'Dashboard', href: '#dashboard' },
     ],
@@ -141,7 +141,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: 'About Us', href: '#top' },
       { label: 'Customers', href: '#testimonials' },
-      { label: 'Book a Demo', href: '#free-trial' },
+      { label: 'Contact Us', href: '#/contact-us' },
       { label: 'Privacy Policy', href: '#/privacy-policy' },
     ],
   },

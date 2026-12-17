@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import LegalPage from './components/LegalPage';
 import NotFoundPage from './components/NotFoundPage';
+import InfoPages from './components/InfoPages';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import IntegrationDiagram from './components/IntegrationDiagram';
@@ -440,6 +441,11 @@ export default function App() {
     const h = window.location.hash;
     if (h === '#/privacy-policy') return 'privacy';
     if (h === '#/terms-and-conditions') return 'terms';
+    if (h === '#/solutions') return 'solutions';
+    if (h === '#/industries') return 'industries';
+    if (h === '#/become-partner') return 'partner';
+    if (h === '#/pricing') return 'pricing';
+    if (h === '#/contact-us') return 'contact';
     if (h === '' || h === '#' || h === '#top') return 'home';
     return 'not-found';
   };
@@ -450,7 +456,7 @@ export default function App() {
     const onHashChange = () => {
       const next = resolveRoute();
       setRoute(next);
-      if (next === 'privacy' || next === 'terms' || next === 'not-found') {
+      if (next !== 'home') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
@@ -513,6 +519,14 @@ export default function App() {
             onBack={() => {
               window.location.hash = '';
             }}
+          />
+        ) : ['solutions', 'industries', 'partner', 'pricing', 'contact'].includes(route) ? (
+          <InfoPages
+            page={route}
+            onBack={() => {
+              window.location.hash = '';
+            }}
+            onBookDemo={(source) => setDemoModal({ open: true, sourceCta: source })}
           />
         ) : (
           <>

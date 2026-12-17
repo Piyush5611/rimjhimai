@@ -237,7 +237,9 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
 
           <button
             type="button"
-            onClick={() => onBookDemo('book_a_demo')}
+            onClick={() => {
+              window.location.hash = '#/become-partner';
+            }}
             style={{
               background: 'transparent',
               border: 'none',
@@ -256,7 +258,9 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
 
           <button
             type="button"
-            onClick={() => onBookDemo('request_a_demo')}
+            onClick={() => {
+              window.location.hash = '#/pricing';
+            }}
             style={{
               background: 'transparent',
               border: 'none',
@@ -370,13 +374,19 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
             gap: '8px',
           }}
         >
-          {['SOLUTIONS', 'INDUSTRIES', 'BECOME PARTNER', 'PRICINGS'].map((label) => (
+          {[
+            { label: 'SOLUTIONS', hash: '#/solutions' },
+            { label: 'INDUSTRIES', hash: '#/industries' },
+            { label: 'BECOME PARTNER', hash: '#/become-partner' },
+            { label: 'PRICINGS', hash: '#/pricing' },
+            { label: 'CONTACT US', hash: '#/contact-us' },
+          ].map((item) => (
             <button
-              key={label}
+              key={item.label}
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onToggleInspector();
+                window.location.hash = item.hash;
               }}
               style={{
                 width: '100%',
@@ -392,7 +402,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                 color: '#374151',
               }}
             >
-              {label}
+              {item.label}
             </button>
           ))}
           <a
