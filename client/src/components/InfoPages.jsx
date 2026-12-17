@@ -106,8 +106,7 @@ const PARTNER_TIERS = [
 const PRICING_PLANS = [
   {
     name: 'Starter',
-    price: '₹2,999',
-    period: '/month',
+    monthly: 2999,
     desc: 'For solo founders and small businesses starting with AI-powered ads & WhatsApp leads.',
     features: [
       'Meta & Google Ads Management',
@@ -120,8 +119,7 @@ const PRICING_PLANS = [
   },
   {
     name: 'Growth',
-    price: '₹6,999',
-    period: '/month',
+    monthly: 6999,
     desc: 'For growing teams scaling campaigns, automated follow-ups, and CRM workflows.',
     features: [
       'Everything in Starter',
@@ -133,16 +131,28 @@ const PRICING_PLANS = [
     popular: true,
   },
   {
-    name: 'Enterprise',
-    price: 'Custom',
-    period: '',
-    desc: 'For large developers, agencies, and multi-branch teams needing custom SLAs.',
+    name: 'Scale',
+    monthly: 14999,
+    desc: 'For high-volume brands & agencies running multi-channel campaigns at scale.',
     features: [
       'Everything in Growth',
+      'Up to 50,000 Leads / month',
+      'Multi-Workspace & Team Roles',
+      'AI Optimization & ROI Attribution',
+      'Priority WhatsApp & Call Support',
+    ],
+    popular: false,
+  },
+  {
+    name: 'Enterprise',
+    monthly: null,
+    desc: 'For large developers, agencies, and multi-branch teams needing custom SLAs.',
+    features: [
       'Unlimited Leads & Team Seats',
       'Dedicated Account Manager',
       'Custom CRM & API Integrations',
-      'Priority 24/7 Support',
+      'Custom Onboarding & Training',
+      '24/7 Priority SLA Support',
     ],
     popular: false,
   },
@@ -151,6 +161,9 @@ const PRICING_PLANS = [
 export default function InfoPages({ page, onBack, onBookDemo }) {
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [contactSent, setContactSent] = useState(false);
+  const [billingCycle, setBillingCycle] = useState('yearly');
+
+  const billingDiscount = billingCycle === 'yearly' ? 0.75 : billingCycle === 'quarterly' ? 0.85 : 1;
 
   const meta = {
     solutions: {
@@ -511,94 +524,152 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           )}
 
           {page === 'pricing' && (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-                gap: '24px',
-                alignItems: 'stretch',
-              }}
-            >
-              {PRICING_PLANS.map((plan) => (
-                <article
-                  key={plan.name}
+            <div style={{ display: 'grid', gap: '34px' }}>
+              {/* Billing Cycle Toggle */}
+              <div style={{ display: 'flex', justifyContent: 'center' }}>
+                <div
                   style={{
-                    border: plan.popular ? '2px solid #0066FF' : '1px solid #E2E8F0',
-                    borderRadius: '18px',
-                    padding: '30px',
-                    backgroundColor: '#FFFFFF',
-                    boxShadow: plan.popular
-                      ? '0 16px 36px rgba(0, 102, 255, 0.10)'
-                      : '0 4px 18px rgba(15, 23, 42, 0.03)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '22px',
+                    display: 'inline-flex',
+                    flexWrap: 'wrap',
+                    backgroundColor: '#F1F5F9',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '12px',
+                    padding: '5px',
+                    gap: '4px',
                   }}
                 >
-                  <div>
-                    {plan.popular && (
-                      <span
+                  {[
+                    { key: 'monthly', label: 'Monthly' },
+                    { key: 'quarterly', label: 'Quarterly (Save 15%)' },
+                    { key: 'yearly', label: 'Yearly (Save 25%)' },
+                  ].map((opt) => {
+                    const active = billingCycle === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => setBillingCycle(opt.key)}
                         style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          backgroundColor: '#EFF6FF',
-                          color: '#0066FF',
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '10.5px',
+                          padding: '9px 16px',
+                          borderRadius: '8px',
+                          border: 'none',
+                          backgroundColor: active ? '#071430' : 'transparent',
+                          color: active ? '#FFFFFF' : '#475569',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '13px',
                           fontWeight: 600,
-                          padding: '4px 10px',
-                          borderRadius: '999px',
-                          marginBottom: '12px',
+                          cursor: 'pointer',
+                          transition: 'all 0.18s ease',
                         }}
                       >
-                        <Sparkles size={12} /> MOST POPULAR
-                      </span>
-                    )}
-                    <h2 style={{ fontSize: '22px', fontWeight: 600, color: '#071430', margin: '0 0 8px' }}>
-                      {plan.name}
-                    </h2>
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '10px' }}>
-                      <span style={{ fontSize: '34px', fontWeight: 700, color: '#071430' }}>{plan.price}</span>
-                      {plan.period && <span style={{ fontSize: '13.5px', color: '#64748B' }}>{plan.period}</span>}
-                    </div>
-                    <p style={{ fontSize: '13.5px', lineHeight: 1.55, color: '#475569', margin: '0 0 18px' }}>
-                      {plan.desc}
-                    </p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
-                      {plan.features.map((feat) => (
-                        <li
-                          key={feat}
-                          style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#1E293B' }}
-                        >
-                          <CheckCircle2 size={15} color="#0066FF" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-                  <button
-                    type="button"
-                    onClick={() => onBookDemo('request_a_demo')}
-                    style={{
-                      width: '100%',
-                      backgroundColor: plan.popular ? '#071430' : '#F8FAFC',
-                      color: plan.popular ? '#FFFFFF' : '#071430',
-                      border: plan.popular ? 'none' : '1px solid #CBD5E1',
-                      borderRadius: '10px',
-                      padding: '12px 18px',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11.5px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
-                  >
-                    {plan.price === 'Custom' ? 'CONTACT SALES' : 'START FREE TRIAL →'}
-                  </button>
-                </article>
-              ))}
+              {/* 4-Column Pricing Grid */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))',
+                  gap: '20px',
+                  alignItems: 'stretch',
+                }}
+              >
+                {PRICING_PLANS.map((plan) => {
+                  const computedPrice =
+                    plan.monthly !== null
+                      ? `₹${Math.round(plan.monthly * billingDiscount).toLocaleString('en-IN')}`
+                      : 'Custom';
+                  return (
+                    <article
+                      key={plan.name}
+                      style={{
+                        border: plan.popular ? '2px solid #0066FF' : '1px solid #E2E8F0',
+                        borderRadius: '18px',
+                        padding: '28px 24px',
+                        backgroundColor: plan.popular ? '#F8FBFF' : '#FFFFFF',
+                        boxShadow: plan.popular
+                          ? '0 16px 38px rgba(0, 102, 255, 0.12)'
+                          : '0 4px 18px rgba(15, 23, 42, 0.03)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: '22px',
+                      }}
+                    >
+                      <div>
+                        <div style={{ minHeight: '28px', marginBottom: '6px' }}>
+                          {plan.popular && (
+                            <span
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '5px',
+                                backgroundColor: '#0066FF',
+                                color: '#FFFFFF',
+                                fontFamily: 'var(--font-mono)',
+                                fontSize: '10px',
+                                fontWeight: 600,
+                                padding: '4px 10px',
+                                borderRadius: '999px',
+                              }}
+                            >
+                              <Sparkles size={11} /> MOST POPULAR
+                            </span>
+                          )}
+                        </div>
+                        <h2 style={{ fontSize: '21px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
+                          {plan.name}
+                        </h2>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '10px' }}>
+                          <span style={{ fontSize: '32px', fontWeight: 700, color: '#071430' }}>
+                            {computedPrice}
+                          </span>
+                          {plan.monthly !== null && (
+                            <span style={{ fontSize: '13px', color: '#64748B' }}>/month</span>
+                          )}
+                        </div>
+                        <p style={{ fontSize: '13px', lineHeight: 1.55, color: '#475569', margin: '0 0 18px' }}>
+                          {plan.desc}
+                        </p>
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+                          {plan.features.map((feat) => (
+                            <li
+                              key={feat}
+                              style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', color: '#1E293B' }}
+                            >
+                              <CheckCircle2 size={15} color="#0066FF" style={{ flexShrink: 0, marginTop: '2px' }} />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onBookDemo(plan.monthly === null ? 'book_a_demo' : 'request_a_demo')}
+                        style={{
+                          width: '100%',
+                          backgroundColor: plan.popular ? '#0066FF' : '#071430',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          borderRadius: '10px',
+                          padding: '12px 16px',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '11.5px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {plan.monthly === null ? 'CONTACT SALES' : 'START FREE TRIAL →'}
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           )}
 
