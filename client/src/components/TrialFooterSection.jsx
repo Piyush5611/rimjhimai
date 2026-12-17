@@ -315,8 +315,10 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
       {/* Main Footer */}
       <footer
         style={{
-          background: 'linear-gradient(180deg, #FFFFFF 0%, #F7F7FC 100%)',
+          background: '#090B10',
+          color: '#E2E8F0',
           padding: '56px 24px 32px',
+          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
         }}
       >
         <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
@@ -338,7 +340,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                     fontFamily: 'var(--font-sans)',
                     fontSize: '19px',
                     fontWeight: 700,
-                    color: '#071430',
+                    color: '#FFFFFF',
                   }}
                 >
                   Rimjhim.ai
@@ -349,7 +351,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                 style={{
                   fontSize: '12.5px',
                   fontWeight: 600,
-                  color: '#1E293B',
+                  color: '#E2E8F0',
                   marginBottom: '8px',
                 }}
               >
@@ -360,7 +362,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                 style={{
                   fontSize: '12.5px',
                   lineHeight: 1.55,
-                  color: '#64748B',
+                  color: '#94A3B8',
                   margin: '0 0 16px',
                   maxWidth: '215px',
                 }}
@@ -428,7 +430,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                         href={link.href}
                         style={{
                           fontSize: '12.5px',
-                          color: '#64748B',
+                          color: '#94A3B8',
                         }}
                       >
                         {link.label}
@@ -455,7 +457,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
               <p
                 style={{
                   fontSize: '12.5px',
-                  color: '#64748B',
+                  color: '#94A3B8',
                   margin: '0 0 14px',
                 }}
               >
