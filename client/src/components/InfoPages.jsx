@@ -678,7 +678,13 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
 
                       <button
                         type="button"
-                        onClick={() => onBookDemo(plan.monthly === null ? 'book_a_demo' : 'request_a_demo')}
+                        onClick={() => {
+                          if (plan.monthly === null) {
+                            onBookDemo('book_a_demo');
+                          } else {
+                            window.open('https://app.rimjhimai.kalaakchar.in/register', '_blank', 'noopener,noreferrer');
+                          }
+                        }}
                         style={{
                           width: '100%',
                           backgroundColor: plan.popular ? '#0066FF' : '#071430',

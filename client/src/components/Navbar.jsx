@@ -383,10 +383,11 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
             Login
           </a>
 
-          <button
-            type="button"
+          <a
+            href="https://app.rimjhimai.kalaakchar.in/register"
+            target="_blank"
+            rel="noopener noreferrer"
             className="navbar-cta"
-            onClick={() => onBookDemo('book_a_demo')}
             style={{
               backgroundColor: '#071430',
               color: '#FFFFFF',
@@ -398,6 +399,10 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
               fontWeight: 500,
               letterSpacing: '0.08em',
               whiteSpace: 'nowrap',
+              textDecoration: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               transition: 'background-color 0.15s ease, padding 0.25s ease, border-radius 0.25s ease',
             }}
             onMouseEnter={(e) => {
@@ -408,7 +413,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
             }}
           >
             Start Free Trial
-          </button>
+          </a>
 
           <button
             type="button"

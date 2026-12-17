@@ -258,7 +258,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
             <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <button
                 type="button"
-                onClick={onStartTrial}
+                onClick={() => window.open('https://app.rimjhimai.kalaakchar.in/register', '_blank', 'noopener,noreferrer')}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
