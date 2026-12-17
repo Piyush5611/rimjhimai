@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 function PurpleQuoteMark() {
   return (
@@ -70,7 +71,18 @@ function AuthorPortrait({ avatarKey, name }) {
 const OUTCOME_BADGES = ['3X Site Visits', 'Instant Replies', 'Lower CPL'];
 
 export default function TestimonialsSection({ testimonials = [] }) {
+  const [manualOffset, setManualOffset] = useState(0);
   if (!testimonials.length) return null;
+
+  const handleSlide = (dir) => {
+    const step = 384;
+    setManualOffset((prev) => {
+      const next = prev + dir * step;
+      if (next > 0) return -(testimonials.length - 1) * step;
+      if (next < -(testimonials.length - 1) * step) return 0;
+      return next;
+    });
+  };
 
   return (
     <section
@@ -127,14 +139,20 @@ export default function TestimonialsSection({ testimonials = [] }) {
           }}
         >
           <div
-            className="testimonials-marquee-track"
             style={{
-              display: 'flex',
-              alignItems: 'stretch',
-              gap: '24px',
-              width: 'max-content',
+              transform: `translateX(${manualOffset}px)`,
+              transition: 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
+            <div
+              className="testimonials-marquee-track"
+              style={{
+                display: 'flex',
+                alignItems: 'stretch',
+                gap: '24px',
+                width: 'max-content',
+              }}
+            >
             {[...testimonials, ...testimonials].map((item, idx) => {
               const origIdx = idx % testimonials.length;
               return (
@@ -242,7 +260,63 @@ export default function TestimonialsSection({ testimonials = [] }) {
             </article>
               );
             })}
+            </div>
           </div>
+        </div>
+
+        {/* Centered Left / Right Navigation Buttons */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '12px',
+            marginTop: '24px',
+          }}
+        >
+          <button
+            type="button"
+            aria-label="Previous feedback"
+            onClick={() => handleSlide(1)}
+            style={{
+              width: '40px',
+              height: '40px',
+              borderRadius: '999px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #DCE5F2',
+              color: '#071430',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+              transition: 'background-color 0.15s ease, border-color 0.15s ease',
+            }}
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next feedback"
+            onClick={() => handleSlide(-1)}
+            style={{
+              width: '40px',
+              height: '40px',
+              borderRadius: '999px',
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #DCE5F2',
+              color: '#071430',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 4px 12px rgba(15, 23, 42, 0.06)',
+              transition: 'background-color 0.15s ease, border-color 0.15s ease',
+            }}
+          >
+            <ChevronRight size={18} />
+          </button>
         </div>
       </div>
 
