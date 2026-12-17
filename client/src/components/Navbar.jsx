@@ -209,15 +209,20 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                   <div
                     style={{
                       position: 'absolute',
-                      top: 'calc(100% + 12px)',
+                      top: '100%',
                       left: '-16px',
+                      paddingTop: '10px',
+                      zIndex: 50,
+                    }}
+                  >
+                  <div
+                    style={{
                       width: '290px',
                       background: '#FFFFFF',
                       border: '1px solid #E5E7EB',
                       borderRadius: '8px',
                       boxShadow: '0 14px 36px rgba(15, 23, 42, 0.1)',
                       padding: '8px',
-                      zIndex: 50,
                     }}
                   >
                     {NAV_DROPDOWNS[menuKey].map((entry) => {
@@ -292,6 +297,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
                         </button>
                       );
                     })}
+                  </div>
                   </div>
                 )}
               </div>
