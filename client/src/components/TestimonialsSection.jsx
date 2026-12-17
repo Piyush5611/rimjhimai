@@ -142,7 +142,7 @@ export default function TestimonialsSection({ testimonials = [] }) {
               margin: '0 0 10px',
             }}
           >
-            Loved by Real Estate Professionals
+            Loved by Businesses. Built for Growth.
           </h2>
           <p
             style={{
@@ -153,7 +153,8 @@ export default function TestimonialsSection({ testimonials = [] }) {
               margin: 0,
             }}
           >
-            Here&apos;s what our customers say about Rimjhim.ai.
+            See how businesses are using Rimjhim AI to simplify advertising, connect with customers and grow their business.
+
           </p>
         </div>
 
@@ -205,92 +206,92 @@ export default function TestimonialsSection({ testimonials = [] }) {
                     boxShadow: '0 6px 24px rgba(15, 23, 42, 0.035)',
                   }}
                 >
-              <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: '14px',
-                  }}
-                >
-                  <PurpleQuoteMark />
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <span
+                  <div>
+                    <div
                       style={{
-                        fontSize: '11px',
-                        letterSpacing: '1px',
-                        color: '#F59E0B',
-                      }}
-                      aria-label="5 out of 5 stars"
-                    >
-                      ★★★★★
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '10px',
-                        fontWeight: 600,
-                        color: '#0057FF',
-                        backgroundColor: '#EBF5FF',
-                        border: '1px solid #C7E3FF',
-                        borderRadius: '999px',
-                        padding: '2px 8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        marginBottom: '14px',
                       }}
                     >
-                      {OUTCOME_BADGES[origIdx % OUTCOME_BADGES.length]}
-                    </span>
+                      <PurpleQuoteMark />
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                        <span
+                          style={{
+                            fontSize: '11px',
+                            letterSpacing: '1px',
+                            color: '#F59E0B',
+                          }}
+                          aria-label="5 out of 5 stars"
+                        >
+                          ★★★★★
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            color: '#0057FF',
+                            backgroundColor: '#EBF5FF',
+                            border: '1px solid #C7E3FF',
+                            borderRadius: '999px',
+                            padding: '2px 8px',
+                          }}
+                        >
+                          {item.badge || OUTCOME_BADGES[origIdx % OUTCOME_BADGES.length]}
+                        </span>
+                      </div>
+                    </div>
+                    <p
+                      style={{
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: '14px',
+                        lineHeight: 1.62,
+                        color: '#334155',
+                        margin: 0,
+                      }}
+                    >
+                      {item.quote}
+                    </p>
                   </div>
-                </div>
-                <p
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '14px',
-                    lineHeight: 1.62,
-                    color: '#334155',
-                    margin: 0,
-                  }}
-                >
-                  {item.quote}
-                </p>
-              </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '999px',
-                    overflow: 'hidden',
-                    flexShrink: 0,
-                    border: '1px solid #E2E8F0',
-                  }}
-                >
-                  <AuthorPortrait avatarKey={item.avatar_key} name={item.author_name} />
-                </div>
-                <div style={{ lineHeight: 1.3 }}>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '13.5px',
-                      fontWeight: 700,
-                      color: '#0F172A',
-                    }}
-                  >
-                    {item.author_name}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '999px',
+                        overflow: 'hidden',
+                        flexShrink: 0,
+                        border: '1px solid #E2E8F0',
+                      }}
+                    >
+                      <AuthorPortrait avatarKey={item.avatar_key} name={item.author_name} />
+                    </div>
+                    <div style={{ lineHeight: 1.3 }}>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '13.5px',
+                          fontWeight: 700,
+                          color: '#0F172A',
+                        }}
+                      >
+                        {item.author_name}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '12px',
+                          color: '#64748B',
+                        }}
+                      >
+                        {item.author_role}
+                      </div>
+                    </div>
                   </div>
-                  <div
-                    style={{
-                      fontFamily: 'var(--font-sans)',
-                      fontSize: '12px',
-                      color: '#64748B',
-                    }}
-                  >
-                    {item.author_role}
-                  </div>
-                </div>
-              </div>
-            </article>
+                </article>
               );
             })}
           </div>

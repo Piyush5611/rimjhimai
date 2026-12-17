@@ -290,25 +290,109 @@ const DEFAULT_TESTIMONIALS = [
   {
     slug: 'amit-kulkarni',
     author_name: 'Amit Kulkarni',
-    author_role: 'Director, RealBuild Developers',
+    author_role: 'Business Owner, MyHome Interiors',
+    badge: 'Easy Ad Management',
     quote:
-      '"Rimjhim.ai has completely changed the way we generate and manage leads. Our site visits increased by 3X in just 1 month."',
+      '"Earlier, managing our Google and Meta Ads meant switching between different dashboards. With Rimjhim AI, things feel much more organized and time-saving."',
     avatar_key: 'amit',
   },
   {
     slug: 'sneha-agarwal',
     author_name: 'Sneha Agarwal',
-    author_role: 'Sales Head, Skyline Group',
+    author_role: 'Startup Founder, FitLife Studio',
+    badge: 'WhatsApp AI',
     quote:
-      '"The WhatsApp AI assistant is a game-changer. It answers queries instantly, shares project details, and books site visits effortlessly."',
+      '"What I really like about Rimjhim AI is how simple the WhatsApp experience feels. I can just send a message and get updates about my campaigns instantly."',
     avatar_key: 'sneha',
   },
   {
     slug: 'rohit-bansal',
     author_name: 'Rohit Bansal',
-    author_role: 'Founder, UrbanNest Properties',
+    author_role: 'Sales Manager, UrbanNest Realty',
+    badge: 'Lead Management',
     quote:
-      '"We\'re getting better quality leads at a lower cost, and the sales funnel gives us complete visibility from lead to booking."',
+      '"Keeping track of customer enquiries used to be difficult for our team. Now our leads are organized in one place, and following up is much easier."',
+    avatar_key: 'rohit',
+  },
+  {
+    slug: 'vikash-sharma',
+    author_name: 'Vikash Sharma',
+    author_role: 'Small Business Owner, FoodieHub',
+    badge: 'Saves Time',
+    quote:
+      '"As a business owner, I have a lot to look after. Rimjhim AI makes it easy to stay updated on advertising activities without constantly checking multiple dashboards."',
+    avatar_key: 'amit',
+  },
+  {
+    slug: 'priya-mehta',
+    author_name: 'Priya Mehta',
+    author_role: 'Digital Marketing Manager, StyleCart',
+    badge: 'Campaign Insights',
+    quote:
+      '"I appreciate being able to understand how our ads are performing. Having campaign information, spending and lead updates together gives us a clearer picture."',
+    avatar_key: 'sneha',
+  },
+  {
+    slug: 'karan-verma',
+    author_name: 'Karan Verma',
+    author_role: 'Business Owner, Verma Enterprises',
+    badge: 'Beginner Friendly',
+    quote:
+      '"I don\'t have a deep background in digital marketing, so ad platforms can sometimes feel confusing. Rimjhim AI makes it easier with its simple interface and chat support."',
+    avatar_key: 'rohit',
+  },
+  {
+    slug: 'rahul-singhania',
+    author_name: 'Rahul Singhania',
+    author_role: 'E-commerce Founder, ShopKart',
+    badge: 'Google & Meta Ads',
+    quote:
+      '"We use both Google Ads and Meta Ads for our business. Having a platform that brings them together is genuinely useful. It keeps our campaigns more organized."',
+    avatar_key: 'amit',
+  },
+  {
+    slug: 'neha-desai',
+    author_name: 'Neha Desai',
+    author_role: 'Sales Head, Dream Realty',
+    badge: 'Customer Communication',
+    quote:
+      '"Customer enquiries are an important part of our business. The WhatsApp-first experience makes it easier to stay connected with customers and keep track of interactions."',
+    avatar_key: 'sneha',
+  },
+  {
+    slug: 'arjun-malhotra',
+    author_name: 'Arjun Malhotra',
+    author_role: 'Agency Owner, GrowthBridge Digital',
+    badge: 'Organized Workflow',
+    quote:
+      '"Before, our marketing information was spread across different tools. Rimjhim AI brings important campaign and lead info into one place. It has made our workflow much more organized."',
+    avatar_key: 'rohit',
+  },
+  {
+    slug: 'meenal-gupta',
+    author_name: 'Meenal Gupta',
+    author_role: 'Marketing Consultant, BrandElevate',
+    badge: 'Quick Updates',
+    quote:
+      '"I like the idea of getting marketing updates through WhatsApp. It\'s much more convenient to check important campaign information through a simple conversation."',
+    avatar_key: 'sneha',
+  },
+  {
+    slug: 'saurabh-tiwari',
+    author_name: 'Saurabh Tiwari',
+    author_role: 'Operations Manager, NexGen Infra',
+    badge: 'Team Coordination',
+    quote:
+      '"Managing campaigns and keeping everyone updated can take a lot of effort. Rimjhim AI gives our team a more organized way to stay on the same page."',
+    avatar_key: 'amit',
+  },
+  {
+    slug: 'deepak-yadav',
+    author_name: 'Deepak Yadav',
+    author_role: 'Company Director, Yadav & Co.',
+    badge: 'All in One Platform',
+    quote:
+      '"What stands out about Rimjhim AI is the idea of bringing advertising, leads and customer conversations together. Instead of managing everything separately, we get a more connected and simpler way to work."',
     avatar_key: 'rohit',
   },
 ];
