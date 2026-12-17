@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 function PurpleQuoteMark() {
@@ -71,18 +71,50 @@ function AuthorPortrait({ avatarKey, name }) {
 const OUTCOME_BADGES = ['3X Site Visits', 'Instant Replies', 'Lower CPL'];
 
 export default function TestimonialsSection({ testimonials = [] }) {
-  const [manualOffset, setManualOffset] = useState(0);
+  const trackRef = useRef(null);
+  const offsetRef = useRef(0);
+  const pausedRef = useRef(false);
+  const [isStepping, setIsStepping] = useState(false);
+
+  const cardStep = 384; // 360px card + 24px gap
+  const singleSetWidth = testimonials.length * cardStep;
+
+  useEffect(() => {
+    if (!singleSetWidth) return;
+    let rafId;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const dt = (now - lastTime) / 1000;
+      lastTime = now;
+      if (!pausedRef.current && trackRef.current) {
+        offsetRef.current -= 38 * dt;
+        if (offsetRef.current <= -singleSetWidth) {
+          offsetRef.current += singleSetWidth;
+        }
+        trackRef.current.style.transform = `translateX(${offsetRef.current}px)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [singleSetWidth]);
+
   if (!testimonials.length) return null;
 
   const handleSlide = (dir) => {
-    const step = 384;
-    setManualOffset((prev) => {
-      const next = prev + dir * step;
-      if (next > 0) return -(testimonials.length - 1) * step;
-      if (next < -(testimonials.length - 1) * step) return 0;
-      return next;
-    });
+    if (!singleSetWidth || !trackRef.current) return;
+    setIsStepping(true);
+    let next = offsetRef.current + dir * cardStep;
+    if (next > 0) next -= singleSetWidth;
+    if (next <= -singleSetWidth) next += singleSetWidth;
+    offsetRef.current = next;
+    trackRef.current.style.transform = `translateX(${next}px)`;
+    setTimeout(() => setIsStepping(false), 380);
   };
+
+  const loopItems = [...testimonials, ...testimonials, ...testimonials, ...testimonials];
 
   return (
     <section
@@ -128,6 +160,12 @@ export default function TestimonialsSection({ testimonials = [] }) {
         {/* Infinite Right-to-Left Auto-Scrolling Feedback Marquee */}
         <div
           className="testimonials-marquee-wrap"
+          onMouseEnter={() => {
+            pausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            pausedRef.current = false;
+          }}
           style={{
             width: '100%',
             overflow: 'hidden',
@@ -139,21 +177,16 @@ export default function TestimonialsSection({ testimonials = [] }) {
           }}
         >
           <div
+            ref={trackRef}
             style={{
-              transform: `translateX(${manualOffset}px)`,
-              transition: 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)',
+              display: 'flex',
+              alignItems: 'stretch',
+              gap: '24px',
+              width: 'max-content',
+              transition: isStepping ? 'transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
             }}
           >
-            <div
-              className="testimonials-marquee-track"
-              style={{
-                display: 'flex',
-                alignItems: 'stretch',
-                gap: '24px',
-                width: 'max-content',
-              }}
-            >
-            {[...testimonials, ...testimonials].map((item, idx) => {
+            {loopItems.map((item, idx) => {
               const origIdx = idx % testimonials.length;
               return (
                 <article
@@ -260,7 +293,6 @@ export default function TestimonialsSection({ testimonials = [] }) {
             </article>
               );
             })}
-            </div>
           </div>
         </div>
 
