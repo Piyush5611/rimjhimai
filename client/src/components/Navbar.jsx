@@ -71,7 +71,26 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
   }, []);
 
   return (
-    <header
+    <>
+      {scrolled && (
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '86px',
+            zIndex: 49,
+            background:
+              'linear-gradient(180deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 255, 255, 0.62) 68%, rgba(255, 255, 255, 0) 100%)',
+            backdropFilter: 'blur(16px)',
+            WebkitBackdropFilter: 'blur(16px)',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+      <header
       ref={navRef}
       style={{
         width: '100%',
@@ -497,5 +516,6 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
         })}
       </nav>
     </header>
+    </>
   );
 }
