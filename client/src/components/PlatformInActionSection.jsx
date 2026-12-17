@@ -213,7 +213,7 @@ export default function PlatformInActionSection({
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(28px, 2.9vw, 38px)',
-              fontWeight: 400,
+              fontWeight: 500,
               lineHeight: 1.09,
               letterSpacing: '-0.025em',
               color: '#111315',
@@ -234,7 +234,7 @@ export default function PlatformInActionSection({
               margin: '0 0 22px',
             }}
           >
-            From creating ads to getting leads and connecting with customers, Rimjhim AI helps you manage everything in one place. No need to jump between different platforms — just focus on growing your business.
+            From creating ads to getting leads and connecting with customers, Rimjhim AI helps you manage everything in one place.
           </p>
 
           <ul

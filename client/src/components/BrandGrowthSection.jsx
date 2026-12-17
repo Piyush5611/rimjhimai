@@ -262,6 +262,16 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
                     '0 10px 24px rgba(7, 20, 48, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14)',
                 }}
               >
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '999px',
+                    backgroundColor: '#00D4FF',
+                    boxShadow: '0 0 8px rgba(0, 212, 255, 0.9)',
+                  }}
+                />
                 <span>{card.badge_title}</span>
               </div>
 

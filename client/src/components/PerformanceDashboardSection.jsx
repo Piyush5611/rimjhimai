@@ -207,7 +207,7 @@ export default function PerformanceDashboardSection({
             style={{
               fontFamily: 'var(--font-serif)',
               fontSize: 'clamp(34px, 3.6vw, 44px)',
-              fontWeight: 400,
+              fontWeight: 500,
               lineHeight: 1.09,
               letterSpacing: '-0.025em',
               color: '#111315',
@@ -229,8 +229,7 @@ export default function PerformanceDashboardSection({
               maxWidth: '340px',
             }}
           >
-            Get complete visibility into your marketing and sales performance with
-            easy-to-understand dashboards and reports.
+            Know where your money goes and how your ads perform. Track leads, conversions and campaign results from one dashboard.
           </p>
 
           <button
