@@ -284,6 +284,23 @@ a {
     padding-bottom: 70px;
   }
 
+  .footer-main-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 32px 24px !important;
+  }
+
+  .footer-main-grid > div:first-child,
+  .footer-main-grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 12px !important;
+  }
+
   .brand-wordmark-scrolled {
     display: inline !important;
     font-size: 17px;
