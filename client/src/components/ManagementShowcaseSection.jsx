@@ -599,7 +599,7 @@ export default function ManagementShowcaseSection({ onExplore }) {
   return (
     <section
       id="management-suite"
-      aria-label="AI Project and Finance Management"
+      aria-label="AI Project Management"
       className="section-pad"
       style={{
         width: '100%',
@@ -633,26 +633,6 @@ export default function ManagementShowcaseSection({ onExplore }) {
         >
           <ProjectsMockup />
           <FeatureCopyBlock title="AI Project Management" onExplore={onExplore} />
-        </article>
-
-        {/* Card 2: Finance Management */}
-        <article
-          className="mgmt-card-grid"
-          style={{
-            backgroundColor: '#F3F4F7',
-            border: '1px solid #EAECEF',
-            borderRadius: '22px',
-            padding: '32px',
-            padding: '44px 36px',
-            minHeight: '410px',
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 0.98fr) minmax(0, 1.02fr)',
-            alignItems: 'center',
-            gap: '38px',
-          }}
-        >
-          <FeatureCopyBlock title="Finance Management" onExplore={onExplore} />
-          <FinanceMockup />
         </article>
       </div>
     </section>
