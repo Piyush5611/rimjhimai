@@ -12,6 +12,7 @@ import PerformanceDashboardSection from './components/PerformanceDashboardSectio
 import ManagementShowcaseSection from './components/ManagementShowcaseSection';
 import PlatformInActionSection from './components/PlatformInActionSection';
 import TestimonialsSection from './components/TestimonialsSection';
+import FaqSection from './components/FaqSection';
 import TrialFooterSection from './components/TrialFooterSection';
 import RevealSection from './components/RevealSection';
 import DemoModal from './components/DemoModal';
@@ -586,6 +587,10 @@ export default function App() {
 
         <RevealSection>
           <TestimonialsSection testimonials={testimonials} />
+        </RevealSection>
+
+        <RevealSection>
+          <FaqSection />
         </RevealSection>
           </>
         )}
