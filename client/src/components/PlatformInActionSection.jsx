@@ -2,10 +2,10 @@ import React from 'react';
 import { Check, FileText, Sparkles } from 'lucide-react';
 
 const BULLETS = [
-  'Run & optimize ads with AI',
-  'Chat with leads on WhatsApp',
-  'Track leads and sales funnel',
-  'Get real-time performance insights',
+  'Connect with Customers in Just a Few Steps',
+  'Reach Customers Through Simple Chats',
+  'Every Lead in One Place',
+  'Track Your Campaign Performance Easily',
 ];
 
 const LEAD_BADGE_STYLES = {
@@ -234,7 +234,7 @@ export default function PlatformInActionSection({
               margin: '0 0 22px',
             }}
           >
-            A single platform to run marketing, manage leads and drive bookings — smarter with AI.
+            From creating ads to getting leads and connecting with customers, Rimjhim AI helps you manage everything in one place. No need to jump between different platforms — just focus on growing your business.
           </p>
 
           <ul
