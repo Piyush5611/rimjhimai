@@ -250,8 +250,9 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
                 maxWidth: '470px',
               }}
             >
-              Run high-converting real estate ads, get more leads, and book more site visits — no
-              prior marketing knowledge needed.
+              Ready to make marketing easier? Start your free trial with Rimjhim AI and discover how
+              simple it can be to manage campaigns, track leads and stay connected with your
+              customers — all in one place.
             </p>
 
             <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
