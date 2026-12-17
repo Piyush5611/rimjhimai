@@ -262,6 +262,10 @@ a {
 }
 
 /* Tablet & Mobile Nav / Diagram Breakpoint (<= 880px) */
+.mobile-bottom-nav {
+  display: none;
+}
+
 @media (max-width: 880px) {
   .desktop-nav,
   .navbar-login {
@@ -270,6 +274,14 @@ a {
 
   .mobile-menu-btn {
     display: inline-flex !important;
+  }
+
+  .mobile-bottom-nav {
+    display: grid !important;
+  }
+
+  body {
+    padding-bottom: 70px;
   }
 
   .brand-wordmark-scrolled {

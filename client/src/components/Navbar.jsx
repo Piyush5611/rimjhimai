@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { Building2, ChevronDown, Handshake, Layers, Menu, Tag, X } from 'lucide-react';
 import { RimjhimLogo } from './BrandLogos';
 
 const NAV_DROPDOWNS = {
@@ -431,6 +431,71 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           </a>
         </div>
       )}
+      {/* Mobile & Tablet Fixed Bottom Navigation */}
+      <nav
+        aria-label="Mobile Bottom Navigation"
+        className="mobile-bottom-nav"
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          right: 0,
+          zIndex: 55,
+          backgroundColor: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(14px)',
+          borderTop: '1px solid #E2E8F0',
+          boxShadow: '0 -6px 24px rgba(7, 20, 48, 0.08)',
+          padding: '8px 6px calc(8px + env(safe-area-inset-bottom))',
+          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+          gap: '4px',
+          pointerEvents: 'auto',
+        }}
+      >
+        {[
+          { label: 'Solutions', hash: '#/solutions', icon: Layers },
+          { label: 'Industries', hash: '#/industries', icon: Building2 },
+          { label: 'Partner', hash: '#/become-partner', icon: Handshake },
+          { label: 'Pricing', hash: '#/pricing', icon: Tag },
+        ].map((item) => {
+          const Icon = item.icon;
+          const isActive = window.location.hash === item.hash;
+          return (
+            <button
+              key={item.label}
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                window.location.hash = item.hash;
+              }}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '4px',
+                background: 'transparent',
+                border: 'none',
+                padding: '4px 2px',
+                color: isActive ? '#0066FF' : '#475569',
+                cursor: 'pointer',
+              }}
+            >
+              <Icon size={18} strokeWidth={2} />
+              <span
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '10.5px',
+                  fontWeight: isActive ? 600 : 500,
+                  lineHeight: 1.1,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </nav>
     </header>
   );
 }
