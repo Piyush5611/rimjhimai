@@ -113,23 +113,47 @@ export default function TestimonialsSection({ testimonials = [] }) {
           </p>
         </div>
 
-        {/* 3-Column Testimonials Grid */}
-        <div className="testimonials-grid">
-          {testimonials.map((item, idx) => (
-            <article
-              key={item.slug}
-              style={{
-                backgroundColor: '#FFFFFF',
-                border: '1px solid #EAEAF2',
-                borderRadius: '14px',
-                padding: '24px 24px 22px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                gap: '22px',
-                boxShadow: '0 6px 24px rgba(15, 23, 42, 0.035)',
-              }}
-            >
+        {/* Infinite Right-to-Left Auto-Scrolling Feedback Marquee */}
+        <div
+          className="testimonials-marquee-wrap"
+          style={{
+            width: '100%',
+            overflow: 'hidden',
+            maskImage:
+              'linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%)',
+            WebkitMaskImage:
+              'linear-gradient(90deg, transparent 0%, black 6%, black 94%, transparent 100%)',
+            padding: '8px 0 12px',
+          }}
+        >
+          <div
+            className="testimonials-marquee-track"
+            style={{
+              display: 'flex',
+              alignItems: 'stretch',
+              gap: '24px',
+              width: 'max-content',
+            }}
+          >
+            {[...testimonials, ...testimonials].map((item, idx) => {
+              const origIdx = idx % testimonials.length;
+              return (
+                <article
+                  key={`${item.slug}-${idx}`}
+                  style={{
+                    width: '360px',
+                    flexShrink: 0,
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #EAEAF2',
+                    borderRadius: '14px',
+                    padding: '24px 24px 22px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '22px',
+                    boxShadow: '0 6px 24px rgba(15, 23, 42, 0.035)',
+                  }}
+                >
               <div>
                 <div
                   style={{
@@ -163,7 +187,7 @@ export default function TestimonialsSection({ testimonials = [] }) {
                         padding: '2px 8px',
                       }}
                     >
-                      {OUTCOME_BADGES[idx % OUTCOME_BADGES.length]}
+                      {OUTCOME_BADGES[origIdx % OUTCOME_BADGES.length]}
                     </span>
                   </div>
                 </div>
@@ -216,9 +240,24 @@ export default function TestimonialsSection({ testimonials = [] }) {
                 </div>
               </div>
             </article>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes testimonials-scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .testimonials-marquee-track {
+          animation: testimonials-scroll 32s linear infinite;
+        }
+        .testimonials-marquee-wrap:hover .testimonials-marquee-track {
+          animation-play-state: paused;
+        }
+      `}</style>
     </section>
   );
 }
