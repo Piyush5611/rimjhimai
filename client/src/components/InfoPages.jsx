@@ -981,8 +981,24 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                   </div>
                 ) : (
                   <form
-                    onSubmit={(e) => {
+                    onSubmit={async (e) => {
                       e.preventDefault();
+                      try {
+                        await fetch('/api/lead', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            type: 'contact',
+                            fullName: contactForm.name,
+                            phoneNumber: contactForm.phone,
+                            workEmail: contactForm.email,
+                            requirements: contactForm.message,
+                            sourceCta: 'contact_us_page',
+                          }),
+                        });
+                      } catch {
+                        // fallback to confirmation UI
+                      }
                       setContactSent(true);
                     }}
                     style={{ display: 'grid', gap: '14px' }}

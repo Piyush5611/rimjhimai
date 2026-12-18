@@ -23,7 +23,7 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
@@ -42,8 +42,26 @@ export default function DemoModal({ isOpen, sourceCta, onClose, onSubmitted }) {
       source_cta: sourceCta,
     };
 
-    setResult({ demo: demoRecord });
-    onSubmitted?.(demoRecord);
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'demo',
+          fullName: demoRecord.full_name,
+          phoneNumber: demoRecord.phone_number,
+          workEmail: demoRecord.work_email,
+          company: demoRecord.company,
+          requirements: demoRecord.requirements,
+          sourceCta,
+        }),
+      });
+      if (!res.ok) throw new Error('Failed to submit');
+      setResult({ demo: demoRecord });
+      onSubmitted?.(demoRecord);
+    } catch {
+      setError('Could not send request right now. Please try again.');
+    }
   };
 
   const resetAndClose = () => {
