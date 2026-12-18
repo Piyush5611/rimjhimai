@@ -954,8 +954,18 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                   Our dedicated customer support team is just a message or call away.
                 </p>
 
-                <div style={{ display: 'grid', gap: '20px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <div style={{ display: 'grid', gap: '14px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      backgroundColor: '#F8FAFC',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '14px',
+                      padding: '14px 16px',
+                    }}
+                  >
                     <span
                       style={{
                         width: '42px',
@@ -972,7 +982,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                       <Mail size={18} color="#0066FF" />
                     </span>
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Email:</div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Email</div>
                       <a
                         href="mailto:officialrimjhim.ai@gmail.com"
                         style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430', textDecoration: 'none' }}
@@ -982,7 +992,17 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      backgroundColor: '#F8FAFC',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '14px',
+                      padding: '14px 16px',
+                    }}
+                  >
                     <span
                       style={{
                         width: '42px',
@@ -999,14 +1019,24 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                       <MessageSquare size={18} color="#0066FF" />
                     </span>
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>WhatsApp Support:</div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>WhatsApp Support</div>
                       <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>
                         Mon – Sat, 10:00 AM – 7:00 PM IST
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '14px',
+                      backgroundColor: '#F8FAFC',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '14px',
+                      padding: '14px 16px',
+                    }}
+                  >
                     <span
                       style={{
                         width: '42px',
@@ -1023,7 +1053,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                       <MapPin size={18} color="#0066FF" />
                     </span>
                     <div>
-                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Location:</div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Location</div>
                       <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>
                         No. 59, Riana Perito Building, Sector 136, Noida, Uttar Pradesh
                       </div>
@@ -1032,16 +1062,24 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                 </div>
               </div>
 
-              {/* Right Soft-Bordered Form Card */}
+              {/* Right Elevated Form Card */}
               <div
                 style={{
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '20px',
-                  padding: '32px',
-                  backgroundColor: '#F8FAFC',
-                  boxShadow: '0 16px 40px rgba(7, 20, 48, 0.05)',
+                  border: '1px solid #DCE7F7',
+                  borderRadius: '22px',
+                  padding: '34px',
+                  backgroundColor: '#FFFFFF',
+                  boxShadow: '0 24px 60px rgba(7, 20, 48, 0.08)',
                 }}
               >
+                <div style={{ marginBottom: '20px' }}>
+                  <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 4px' }}>
+                    Send us a message
+                  </h3>
+                  <p style={{ fontSize: '13.5px', color: '#64748B', margin: 0 }}>
+                    We typically respond within 2 business hours.
+                  </p>
+                </div>
                 {contactSent ? (
                   <div style={{ textAlign: 'center', padding: '36px 0' }}>
                     <CheckCircle2 size={42} color="#16A34A" style={{ margin: '0 auto 14px' }} />
