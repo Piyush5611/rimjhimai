@@ -113,37 +113,25 @@ const FOOTER_COLUMNS = [
   {
     title: 'Product',
     links: [
-      { label: 'Features', href: '#/solutions' },
+      { label: 'Solutions', href: '#/solutions' },
+      { label: 'Industries', href: '#/industries' },
       { label: 'Pricing', href: '#/pricing' },
-      { label: 'Integrations', href: '#/solutions' },
-      { label: 'Dashboard', href: '#/solutions' },
-    ],
-  },
-  {
-    title: 'Solutions',
-    links: [
-      { label: 'For Developers', href: '#/industries' },
-      { label: 'For Brokers', href: '#/industries' },
-      { label: 'For Real Estate', href: '#/industries' },
-      { label: 'For Agencies', href: '#/become-partner' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'AI Samples', href: '#/solutions' },
-      { label: 'Sales Funnel', href: '#/solutions' },
-      { label: 'Case Studies', href: '#/industries' },
-      { label: 'Platform Demo', href: '#/contact-us' },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About Us', href: '#/about-us' },
-      { label: 'Customers', href: '#/industries' },
+      { label: 'Become Partner', href: '#/become-partner' },
       { label: 'Contact Us', href: '#/contact-us' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
       { label: 'Privacy Policy', href: '#/privacy-policy' },
+      { label: 'Terms & Conditions', href: '#/terms-and-conditions' },
+      { label: 'Cookie Policy', href: '#/cookie-policy' },
     ],
   },
 ];
