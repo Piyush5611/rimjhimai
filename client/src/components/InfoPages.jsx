@@ -1336,7 +1336,15 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     </span>
                     <div>
                       <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>WhatsApp Support</div>
-                      <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>
+                      <a
+                        href="https://wa.me/917081499089"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430', textDecoration: 'none' }}
+                      >
+                        +91 70814 99089
+                      </a>
+                      <div style={{ fontSize: '12px', color: '#64748B', marginTop: '2px' }}>
                         Mon – Sat, 10:00 AM – 7:00 PM IST
                       </div>
                     </div>
