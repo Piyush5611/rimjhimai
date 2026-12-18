@@ -317,19 +317,48 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
       {/* Hero Header */}
       <section
         style={{
-          padding: '44px 24px 36px',
-          background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)',
+          position: 'relative',
+          overflow: 'hidden',
+          padding: '56px 24px 48px',
+          background: 'linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%)',
           borderBottom: '1px solid #E2E8F0',
         }}
       >
-        <div style={{ maxWidth: '1120px', margin: '0 auto', textAlign: 'center' }}>
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundImage: 'radial-gradient(rgba(0, 87, 255, 0.10) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'radial-gradient(ellipse at top center, black 20%, transparent 72%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at top center, black 20%, transparent 72%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '-120px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '620px',
+            height: '280px',
+            borderRadius: '999px',
+            background:
+              'radial-gradient(circle, rgba(0, 102, 255, 0.10) 0%, rgba(0, 212, 255, 0.08) 45%, rgba(255, 255, 255, 0) 75%)',
+            pointerEvents: 'none',
+          }}
+        />
 
+        <div style={{ maxWidth: '1120px', margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
           <h1
             style={{
               fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(34px, 4.5vw, 52px)',
+              fontSize: 'clamp(36px, 4.6vw, 54px)',
               fontWeight: 400,
-              lineHeight: 1.1,
+              lineHeight: 1.08,
               letterSpacing: '-0.025em',
               color: '#071430',
               margin: '0 0 14px',
@@ -341,9 +370,9 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           <p
             style={{
               fontSize: '16px',
-              lineHeight: 1.6,
+              lineHeight: 1.62,
               color: '#475569',
-              maxWidth: '680px',
+              maxWidth: '660px',
               margin: '0 auto',
             }}
           >
