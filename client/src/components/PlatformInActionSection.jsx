@@ -19,6 +19,7 @@ function ApartmentCreativeArt() {
   return (
     <svg
       viewBox="0 0 260 154"
+      preserveAspectRatio="none"
       style={{ width: '100%', height: '148px', display: 'block' }}
       aria-hidden="true"
     >
