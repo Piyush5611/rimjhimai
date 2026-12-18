@@ -1022,7 +1022,9 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     </span>
                     <div>
                       <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Location:</div>
-                      <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>India</div>
+                      <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>
+                        No. 59, Riana Perito Building, Sector 136, Noida, Uttar Pradesh
+                      </div>
                     </div>
                   </div>
                 </div>
