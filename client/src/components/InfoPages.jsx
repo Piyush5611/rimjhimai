@@ -384,8 +384,15 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
       )}
 
       {/* Page Body */}
-      <section style={{ padding: '56px 24px 92px' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto', textAlign: 'center' }}>
+      <section
+        style={{
+          padding: page === 'contact' ? '40px 24px 56px' : '56px 24px 92px',
+          minHeight: page === 'contact' ? 'calc(100vh - 140px)' : undefined,
+          display: page === 'contact' ? 'flex' : undefined,
+          alignItems: page === 'contact' ? 'center' : undefined,
+        }}
+      >
+        <div style={{ width: '100%', maxWidth: '1120px', margin: '0 auto', textAlign: 'center' }}>
           {page === 'solutions' && (
             <div
               style={{
