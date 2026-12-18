@@ -54,49 +54,112 @@ const SOLUTIONS_LIST = [
 
 const INDUSTRIES_LIST = [
   {
+    slug: 'all',
     title: 'All Industries',
     desc: 'Explore industry-wise AI marketing, WhatsApp lead qualification, and automated campaign workflows.',
     metric: 'Industry-wise Use Cases',
+    highlights: [
+      'Meta & Google Ads launched via WhatsApp chat',
+      '24/7 AI lead qualification & instant follow-ups',
+      'Unified CRM, Google Sheet & ROI reporting',
+    ],
+    workflow: 'Connect your ad accounts → Chat with Rimjhim AI → Capture & convert leads automatically.',
   },
   {
+    slug: 'education',
     title: 'Education',
     desc: 'Automate student enquiry handling, share course brochures, and book counseling calls 24/7 via WhatsApp AI.',
     metric: 'Edtech, Coaches, Institutes',
+    highlights: [
+      'Instant course fee & syllabus sharing on WhatsApp',
+      'Automated demo class & counseling slot booking',
+      'Lead source tracking across Meta & Google Ads',
+    ],
+    workflow: 'Student clicks ad → WhatsApp AI shares brochure & fee structure → Books counseling call.',
   },
   {
+    slug: 'ecommerce',
     title: 'E-commerce',
     desc: 'Launch high-converting product ads, recover abandoned carts on WhatsApp, and track ROAS across every campaign.',
     metric: 'Brands & D2C',
+    highlights: [
+      'AI-generated product ad creatives & copy',
+      'Automated WhatsApp cart recovery & COD confirmation',
+      'Real-time ROAS & campaign spend monitoring',
+    ],
+    workflow: 'Launch catalog ads → Engage shoppers on WhatsApp → Recover carts & boost repeat orders.',
   },
   {
+    slug: 'finance',
     title: 'Finance & Insurance',
     desc: 'Qualify loan, insurance, and investment leads automatically while keeping every customer interaction compliant.',
     metric: 'Fintech, Banking & more',
+    highlights: [
+      'Automated eligibility & document checklist collection',
+      'Instant policy/loan comparison replies on WhatsApp',
+      'Secure CRM sync & advisor routing',
+    ],
+    workflow: 'Capture enquiry → AI qualifies income & requirement → Routes verified lead to advisor.',
   },
   {
+    slug: 'healthcare',
     title: 'Healthcare',
     desc: 'Run local awareness ads, answer patient FAQs automatically, and confirm clinic appointments in seconds.',
     metric: 'Appointment Booking, Hospitals',
+    highlights: [
+      '24/7 doctor availability & department routing',
+      'Automated appointment reminders & rescheduling',
+      'Local Google & Meta Ads for clinic footfall',
+    ],
+    workflow: 'Patient messages on WhatsApp → Selects doctor & slot → Receives instant confirmation.',
   },
   {
+    slug: 'automobile',
     title: 'Automobile',
     desc: 'Capture showroom enquiries from Meta & Google Ads, share model specs, and book test drives instantly.',
     metric: 'Book Test Drive, Sell Faster',
+    highlights: [
+      'Instant on-road price & EMI breakdown on WhatsApp',
+      'Automated test drive scheduling at nearest dealership',
+      'Service reminder & insurance renewal follow-ups',
+    ],
+    workflow: 'Buyer clicks car ad → Gets variant pricing on WhatsApp → Books test drive slot.',
   },
   {
+    slug: 'real-estate',
     title: 'Real Estate',
     desc: 'Capture property enquiries, qualify buyer budgets on WhatsApp, share floor plans, and book site visits 3X faster.',
     metric: 'Developers, Brokers, Coworking',
+    highlights: [
+      'Instant project brochure & floor plan PDF delivery',
+      'Budget, BHK & location qualification on WhatsApp',
+      'Automated site visit booking & sales team alerts',
+    ],
+    workflow: 'Lead submits ad form → WhatsApp AI shares brochure → Books confirmed site visit.',
   },
   {
+    slug: 'it-services',
     title: 'IT Services & Internet',
     desc: 'Generate qualified B2B leads, showcase your software or agency services, and route demos straight to sales.',
     metric: 'Showcase your services',
+    highlights: [
+      'B2B lead capture from LinkedIn, Google & Meta Ads',
+      'Automated requirement gathering & discovery call booking',
+      'Slack & Zoho CRM instant deal notifications',
+    ],
+    workflow: 'Prospect enquires → AI collects project scope → Books discovery call on calendar.',
   },
   {
+    slug: 'events',
     title: 'Events & Webinar',
     desc: 'Promote upcoming webinars and live events with AI ads and send automated WhatsApp reminders to boost attendance.',
     metric: 'Boost Attendance',
+    highlights: [
+      'One-click registration via WhatsApp & web forms',
+      'Automated event countdown & join-link reminders',
+      'Post-event feedback & offer follow-up sequences',
+    ],
+    workflow: 'Promote event ads → Instant WhatsApp ticket confirmation → Automated attendance reminders.',
   },
 ];
 
@@ -190,6 +253,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
   const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [contactSent, setContactSent] = useState(false);
   const [billingCycle, setBillingCycle] = useState('yearly');
+  const [selectedIndustry, setSelectedIndustry] = useState('all');
 
   const billingDiscount = billingCycle === 'yearly' ? 0.75 : billingCycle === 'quarterly' ? 0.85 : 1;
 
@@ -360,67 +424,136 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           )}
 
           {page === 'industries' && (
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '24px',
-              }}
-            >
-              {INDUSTRIES_LIST.map((ind) => (
-                <article
-                  key={ind.title}
-                  style={{
-                    border: '1px solid #E2E8F0',
-                    borderRadius: '16px',
-                    padding: '28px',
-                    backgroundColor: '#FFFFFF',
-                    boxShadow: '0 4px 18px rgba(15, 23, 42, 0.03)',
-                  }}
-                >
-                  <span
+            <div style={{ display: 'grid', gap: '32px' }}>
+              {/* Interactive Industry Filter Tabs */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
+                {INDUSTRIES_LIST.map((ind) => {
+                  const active = selectedIndustry === ind.slug;
+                  return (
+                    <button
+                      key={ind.slug}
+                      type="button"
+                      onClick={() => setSelectedIndustry(ind.slug)}
+                      style={{
+                        padding: '8px 16px',
+                        borderRadius: '999px',
+                        border: active ? '1px solid #0066FF' : '1px solid #E2E8F0',
+                        backgroundColor: active ? '#071430' : '#FFFFFF',
+                        color: active ? '#FFFFFF' : '#334155',
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: '13px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                        transition: 'all 0.15s ease',
+                      }}
+                    >
+                      {ind.title}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Industry Cards */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                  gap: '24px',
+                }}
+              >
+                {INDUSTRIES_LIST.filter(
+                  (ind) => selectedIndustry === 'all' || ind.slug === selectedIndustry
+                ).map((ind) => (
+                  <article
+                    key={ind.title}
                     style={{
-                      display: 'inline-block',
-                      backgroundColor: '#EFF6FF',
-                      color: '#0066FF',
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      marginBottom: '12px',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '18px',
+                      padding: '28px',
+                      backgroundColor: '#FFFFFF',
+                      boxShadow: '0 6px 22px rgba(15, 23, 42, 0.04)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '18px',
+                      textAlign: 'left',
                     }}
                   >
-                    {ind.metric}
-                  </span>
-                  <h2 style={{ fontSize: '20px', fontWeight: 600, color: '#071430', margin: '0 0 10px' }}>
-                    {ind.title}
-                  </h2>
-                  <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: '0 0 18px' }}>
-                    {ind.desc}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onBookDemo('book_a_demo')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      background: 'transparent',
-                      border: 'none',
-                      padding: 0,
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '11.5px',
-                      fontWeight: 600,
-                      color: '#0066FF',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    <span>BOOK INDUSTRY DEMO</span>
-                    <ArrowRight size={13} />
-                  </button>
-                </article>
-              ))}
+                    <div>
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          backgroundColor: '#EFF6FF',
+                          color: '#0066FF',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '11.5px',
+                          fontWeight: 600,
+                          padding: '4px 12px',
+                          borderRadius: '999px',
+                          marginBottom: '12px',
+                        }}
+                      >
+                        {ind.metric}
+                      </span>
+                      <h2 style={{ fontSize: '21px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                        {ind.title}
+                      </h2>
+                      <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#475569', margin: '0 0 16px' }}>
+                        {ind.desc}
+                      </p>
+
+                      <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 16px', display: 'grid', gap: '8px' }}>
+                        {ind.highlights.map((hl) => (
+                          <li
+                            key={hl}
+                            style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13.5px', color: '#1E293B' }}
+                          >
+                            <CheckCircle2 size={15} color="#0066FF" style={{ flexShrink: 0, marginTop: '2px' }} />
+                            <span>{hl}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div
+                        style={{
+                          backgroundColor: '#F8FAFC',
+                          border: '1px solid #E2E8F0',
+                          borderRadius: '10px',
+                          padding: '10px 12px',
+                          fontSize: '12.5px',
+                          color: '#334155',
+                          lineHeight: 1.5,
+                        }}
+                      >
+                        <strong style={{ color: '#071430' }}>Workflow:</strong> {ind.workflow}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onBookDemo('book_a_demo')}
+                      style={{
+                        alignSelf: 'flex-start',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        backgroundColor: '#071430',
+                        color: '#FFFFFF',
+                        border: 'none',
+                        borderRadius: '9px',
+                        padding: '10px 16px',
+                        fontFamily: 'var(--font-sans)',
+                        fontSize: '12.5px',
+                        fontWeight: 600,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <span>Book Industry Demo</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  </article>
+                ))}
+              </div>
             </div>
           )}
 
