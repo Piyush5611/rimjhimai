@@ -69,10 +69,19 @@ function BuildingLogo({ slug, active }) {
   }
 }
 
-export default function TrustedBusinesses({ businesses = [] }) {
-  const [hoveredSlug, setHoveredSlug] = useState(null);
+const CLIENT_LOGOS = [
+  { src: '/logos/avenue.png', alt: 'Avenue Properties' },
+  { src: '/logos/truhomes.webp', alt: 'Truhomes.in' },
+  { src: '/logos/sapient.png', alt: 'Sapient Realty Solutions' },
+  { src: '/logos/realty-assistant.png', alt: 'Realty Assistant' },
+  { src: '/logos/jagdish.webp', alt: 'Jagdish Tour & Travels' },
+  { src: '/logos/apex.jpg', alt: 'Apex Cargo Movers' },
+  { src: '/logos/jp-tax.png', alt: 'JP & Tax Associates' },
+  { src: '/logos/richlux.webp', alt: 'RichLux NYC' },
+  { src: '/logos/partner9.webp', alt: 'Real Estate Partner' },
+];
 
-  if (!businesses.length) return null;
+export default function TrustedBusinesses() {
 
   return (
     <section
@@ -122,69 +131,44 @@ export default function TrustedBusinesses({ businesses = [] }) {
         }}
       >
           <div className="trusted-marquee-track">
-            {[...businesses, ...businesses, ...businesses, ...businesses].map((biz, index) => {
-              const itemKey = `${biz.slug}-${index}`;
-              const isActive =
-                hoveredSlug ? hoveredSlug === biz.slug : Boolean(biz.is_featured);
+          {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, idx) => (
+            <React.Fragment key={`${logo.alt}-${idx}`}>
+              <div
+                className="trusted-item"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '8px 36px',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  style={{
+                    height: '46px',
+                    width: 'auto',
+                    maxWidth: '150px',
+                    objectFit: 'contain',
+                    display: 'block',
+                  }}
+                />
+              </div>
 
-              return (
-                <React.Fragment key={itemKey}>
-                  <div
-                    className="trusted-item"
-                    onMouseEnter={() => setHoveredSlug(biz.slug)}
-                    onMouseLeave={() => setHoveredSlug(null)}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '12px',
-                      padding: '10px 44px',
-                      flexShrink: 0,
-                      cursor: 'default',
-                      transition: 'transform 0.15s ease',
-                    }}
-                  >
-                    <BuildingLogo slug={biz.slug} active={isActive} />
-                    <div style={{ textAlign: 'left', lineHeight: 1.2 }}>
-                      <div
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '14.5px',
-                          fontWeight: 700,
-                          color: '#252B37',
-                          letterSpacing: '-0.01em',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {biz.name}
-                      </div>
-                      <div
-                        style={{
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '12.5px',
-                          fontWeight: 400,
-                          color: '#6B7280',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {biz.subtitle}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className="trusted-divider"
-                    style={{
-                      width: '1px',
-                      height: '34px',
-                      backgroundColor: '#E5E7EB',
-                      display: 'inline-block',
-                      flexShrink: 0,
-                    }}
-                  />
-                </React.Fragment>
-              );
-            })}
+              <span
+                aria-hidden="true"
+                className="trusted-divider"
+                style={{
+                  width: '1px',
+                  height: '34px',
+                  backgroundColor: '#E5E7EB',
+                  display: 'inline-block',
+                  flexShrink: 0,
+                }}
+              />
+            </React.Fragment>
+          ))}
         </div>
       </div>
     </section>
