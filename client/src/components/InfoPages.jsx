@@ -254,6 +254,16 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
   const [contactSent, setContactSent] = useState(false);
   const [billingCycle, setBillingCycle] = useState('yearly');
   const [selectedIndustry, setSelectedIndustry] = useState('all');
+  const [partnerModal, setPartnerModal] = useState(null);
+  const [partnerForm, setPartnerForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    org: '',
+    extra: '',
+    tierChoice: 'Agency Partner',
+  });
+  const [partnerSent, setPartnerSent] = useState(false);
 
   const billingDiscount = billingCycle === 'yearly' ? 0.75 : billingCycle === 'quarterly' ? 0.85 : 1;
 
@@ -720,7 +730,10 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
 
                       <button
                         type="button"
-                        onClick={() => onBookDemo('book_a_demo')}
+                        onClick={() => {
+                          setPartnerSent(false);
+                          setPartnerModal(idx === 0 ? 'agency' : idx === 1 ? 'tech' : 'referral');
+                        }}
                         style={{
                           width: '100%',
                           background: idx === 0 ? 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)' : '#071430',
@@ -765,7 +778,10 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                 </div>
                 <button
                   type="button"
-                  onClick={() => onBookDemo('book_a_demo')}
+                  onClick={() => {
+                    setPartnerSent(false);
+                    setPartnerModal('general');
+                  }}
                   style={{
                     background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
                     color: '#FFFFFF',
@@ -1330,6 +1346,222 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           )}
         </div>
       </section>
+
+      {/* Partner Application Popup Modal (4 tailored forms) */}
+      {partnerModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPartnerModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(15, 23, 42, 0.42)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+            zIndex: 110,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '460px',
+              backgroundColor: '#FFFFFF',
+              borderRadius: '20px',
+              padding: '30px',
+              boxShadow: '0 24px 60px rgba(7, 20, 48, 0.22)',
+              border: '1px solid #E2E8F0',
+              textAlign: 'left',
+              position: 'relative',
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setPartnerModal(null)}
+              style={{
+                position: 'absolute',
+                top: '18px',
+                right: '18px',
+                width: '28px',
+                height: '28px',
+                borderRadius: '999px',
+                border: 'none',
+                backgroundColor: '#F1F5F9',
+                color: '#475569',
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              ✕
+            </button>
+
+            {partnerSent ? (
+              <div style={{ textAlign: 'center', padding: '18px 0' }}>
+                <CheckCircle2 size={40} color="#16A34A" style={{ margin: '0 auto 12px' }} />
+                <h3 style={{ fontSize: '21px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
+                  Application Received!
+                </h3>
+                <p style={{ fontSize: '14px', color: '#475569', margin: '0 0 20px' }}>
+                  Thank you, <strong>{partnerForm.name}</strong>. Our partnership team will contact you within 24 hours.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPartnerModal(null);
+                    setPartnerForm({ name: '', phone: '', email: '', org: '', extra: '', tierChoice: 'Agency Partner' });
+                  }}
+                  style={{
+                    background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
+                    color: '#FFFFFF',
+                    border: 'none',
+                    borderRadius: '10px',
+                    padding: '10px 22px',
+                    fontSize: '13px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Done
+                </button>
+              </div>
+            ) : (
+              <>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: '#0066FF', marginBottom: '6px' }}>
+                  {partnerModal === 'agency'
+                    ? 'Agency Partner Program'
+                    : partnerModal === 'tech'
+                    ? 'Technology & CRM Partner Program'
+                    : partnerModal === 'referral'
+                    ? 'Referral Partner Program'
+                    : 'Rimjhim AI Partner Program'}
+                </div>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '26px', fontWeight: 400, color: '#071430', margin: '0 0 18px' }}>
+                  {partnerModal === 'agency'
+                    ? 'Apply as Agency Partner'
+                    : partnerModal === 'tech'
+                    ? 'Apply as Tech & CRM Partner'
+                    : partnerModal === 'referral'
+                    ? 'Join Referral Program'
+                    : 'Become a Partner'}
+                </h3>
+
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    try {
+                      await fetch('/api/lead', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          type: 'partner',
+                          fullName: partnerForm.name,
+                          phoneNumber: partnerForm.phone,
+                          workEmail: partnerForm.email,
+                          company: partnerForm.org,
+                          requirements: `${partnerModal === 'general' ? `Tier: ${partnerForm.tierChoice} | ` : ''}${partnerForm.extra}`,
+                          sourceCta: `partner_${partnerModal}`,
+                        }),
+                      });
+                    } catch {
+                      // fallback to confirmation UI
+                    }
+                    setPartnerSent(true);
+                  }}
+                  style={{ display: 'grid', gap: '12px' }}
+                >
+                  <input
+                    required
+                    type="text"
+                    placeholder="Full Name *"
+                    value={partnerForm.name}
+                    onChange={(e) => setPartnerForm({ ...partnerForm, name: e.target.value })}
+                    style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px' }}
+                  />
+                  <input
+                    required
+                    type="tel"
+                    placeholder="Phone Number *"
+                    value={partnerForm.phone}
+                    onChange={(e) => setPartnerForm({ ...partnerForm, phone: e.target.value })}
+                    style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px' }}
+                  />
+                  <input
+                    required
+                    type="email"
+                    placeholder="Work Email *"
+                    value={partnerForm.email}
+                    onChange={(e) => setPartnerForm({ ...partnerForm, email: e.target.value })}
+                    style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px' }}
+                  />
+                  <input
+                    required
+                    type="text"
+                    placeholder={
+                      partnerModal === 'agency'
+                        ? 'Agency Name *'
+                        : partnerModal === 'tech'
+                        ? 'Company / SaaS Product Name *'
+                        : partnerModal === 'referral'
+                        ? 'Profession / Company *'
+                        : 'Company / Agency Name *'
+                    }
+                    value={partnerForm.org}
+                    onChange={(e) => setPartnerForm({ ...partnerForm, org: e.target.value })}
+                    style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px' }}
+                  />
+                  {partnerModal === 'general' && (
+                    <select
+                      value={partnerForm.tierChoice}
+                      onChange={(e) => setPartnerForm({ ...partnerForm, tierChoice: e.target.value })}
+                      style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF' }}
+                    >
+                      <option value="Agency Partner">Agency Partner</option>
+                      <option value="Technology & CRM Partner">Technology &amp; CRM Partner</option>
+                      <option value="Referral Partner">Referral Partner</option>
+                    </select>
+                  )}
+                  <textarea
+                    rows={2}
+                    placeholder={
+                      partnerModal === 'agency'
+                        ? 'Active clients count / Monthly ad spend...'
+                        : partnerModal === 'tech'
+                        ? 'Integration or API use case...'
+                        : partnerModal === 'referral'
+                        ? 'Expected monthly referrals...'
+                        : 'Tell us how you would like to partner...'
+                    }
+                    value={partnerForm.extra}
+                    onChange={(e) => setPartnerForm({ ...partnerForm, extra: e.target.value })}
+                    style={{ padding: '10px 13px', borderRadius: '9px', border: '1px solid #CBD5E1', fontSize: '13.5px', resize: 'vertical' }}
+                  />
+                  <button
+                    type="submit"
+                    style={{
+                      background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
+                      color: '#FFFFFF',
+                      border: 'none',
+                      borderRadius: '10px',
+                      padding: '12px 18px',
+                      fontSize: '13.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      marginTop: '4px',
+                    }}
+                  >
+                    Submit Application →
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
