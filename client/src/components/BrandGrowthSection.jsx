@@ -165,11 +165,11 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
               type="button"
               onClick={onStartFree}
               style={{
-                backgroundColor: '#071430',
+                background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
                 color: '#FFFFFF',
-                border: '1px solid #071430',
+                border: 'none',
                 borderRadius: '10px',
-                padding: '11px 20px',
+                padding: '12px 22px',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '11.5px',
                 fontWeight: 600,
@@ -178,10 +178,10 @@ export default function BrandGrowthSection({ cards = [], onSelectCard, onBookDem
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 8px 20px rgba(7, 20, 48, 0.14)',
+                boxShadow: '0 8px 22px rgba(0, 102, 255, 0.28)',
               }}
             >
-              <span>GET STARTED FREE</span>
+              <span>Get Started Free</span>
               <ArrowRight size={14} />
             </button>
 
