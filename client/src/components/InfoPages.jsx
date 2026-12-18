@@ -17,38 +17,38 @@ const SOLUTIONS_LIST = [
   {
     tag: 'ADS AUTOMATION',
     title: 'Performance Ads Hub',
-    desc: 'Create, launch, and optimize Meta & Google Ads directly through WhatsApp conversations without complex ad managers.',
-    points: ['AI Ad Copy & Creative Generation', 'Smart Budget & Bid Optimization', 'Live CPL & ROAS Tracking'],
+    desc: 'Run Meta and Google Ads straight from a WhatsApp chat—no need to wrestle with complicated ad dashboards.',
+    points: ['Ad copy & creative ideas in seconds', 'Smart daily budget control', 'Clear CPL & ROAS numbers'],
   },
   {
     tag: 'CONVERSATIONAL AI',
     title: 'WhatsApp AI Hub',
-    desc: 'Control your entire marketing workflow and engage every customer enquiry 24/7 with instant, human-like WhatsApp AI.',
-    points: ['24/7 Instant Lead Qualification', 'Automated Brochure & Pricing Sharing', 'Site Visit & Demo Scheduling'],
+    desc: 'Reply to every customer enquiry within seconds on WhatsApp, day or night, without missing a single lead.',
+    points: ['Instant answers to buyer questions', 'Auto-share brochures & price lists', 'Book site visits or calls directly'],
   },
   {
     tag: 'CRM & PIPELINE',
     title: 'Lead Management Hub',
-    desc: 'Capture, deduplicate, score, and route every inbound lead from Meta, Google, and your website into one unified pipeline.',
-    points: ['Centralized Lead Tracking', 'Intent-Based Lead Scoring', 'Instant Sales Team Alerts'],
+    desc: 'Keep every enquiry from Meta, Google, and your website in one clean place so your team always knows who to call next.',
+    points: ['All leads in one organized view', 'Hot-lead priority tagging', 'Instant alerts for your sales team'],
   },
   {
     tag: 'WORKFLOWS',
     title: 'Marketing Automation Hub',
-    desc: 'Eliminate manual follow-ups with automated multi-step WhatsApp and email sequences triggered by lead actions.',
-    points: ['Automated Drip Follow-ups', 'Zero Lead Leakage', 'CRM & Google Sheet Sync'],
+    desc: 'Stop chasing leads manually. Set up simple WhatsApp and email follow-ups that run on their own.',
+    points: ['Timely follow-up reminders', 'No lead slips through the cracks', 'Automatic Google Sheet & CRM updates'],
   },
   {
     tag: 'INTELLIGENCE',
     title: 'Analytics & Reporting Hub',
-    desc: 'Get real-time campaign performance, funnel drop-off insights, and automated daily/weekly reports right on WhatsApp.',
-    points: ['Cross-Channel Attribution', 'Real-Time Funnel Visibility', 'Automated Executive Summaries'],
+    desc: 'See which ads are actually bringing customers and get easy-to-read daily summaries right on WhatsApp.',
+    points: ['Channel-by-channel results', 'Spot where leads drop off', 'Daily & weekly WhatsApp reports'],
   },
   {
     tag: 'ECOSYSTEM',
     title: 'Integration Hub',
-    desc: 'Connect Google Ads, Meta Ads, Zoho CRM, Google Sheets, Slack, and WhatsApp in minutes with zero engineering effort.',
-    points: ['One-Click OAuth Connections', 'Bi-Directional Lead Sync', '99.9% Uptime Reliability'],
+    desc: 'Connect Google Ads, Meta Ads, Zoho CRM, Google Sheets, Slack, and WhatsApp in a few clicks.',
+    points: ['Quick one-click account setup', 'Two-way lead & status sync', 'Reliable uptime you can count on'],
   },
 ];
 
@@ -269,53 +269,53 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
 
   const meta = {
     solutions: {
-      eyebrow: 'SOLUTIONS',
+      eyebrow: 'Solutions',
       icon: Layers,
-      title: 'AI Marketing Solutions Built for Scale',
+      title: 'Everything You Need to Run Ads & Win Customers',
       subtitle:
-        'From launching Meta & Google Ads to qualifying leads on WhatsApp and tracking ROI — explore how Rimjhim AI powers your entire growth stack.',
+        'Launch Meta and Google Ads, reply to leads on WhatsApp, and track what works—all from one simple place.',
     },
     industries: {
-      eyebrow: 'INDUSTRIES',
+      eyebrow: 'Industries',
       icon: Building2,
-      title: 'Tailored for High-Growth Businesses',
+      title: 'Built for Real Businesses Like Yours',
       subtitle:
-        'See how businesses across real estate, e-commerce, agencies, and local services use Rimjhim AI to convert more leads.',
+        'Whether you sell homes, run an online store, or manage client campaigns, see how Rimjhim AI fits your daily workflow.',
     },
     partner: {
-      eyebrow: 'BECOME A PARTNER',
+      eyebrow: 'Become a Partner',
       icon: Handshake,
       title: 'Grow Together with Rimjhim AI',
       subtitle:
-        'Join our partner ecosystem to help businesses automate their marketing while earning recurring revenue.',
+        'Help businesses simplify their marketing and earn steady recurring income alongside our team.',
     },
     pricing: {
-      eyebrow: 'PRICING',
+      eyebrow: 'Pricing',
       icon: Tag,
       title: 'Simple, Transparent Pricing',
       subtitle:
-        'Start with a 1-month free trial. Upgrade anytime as your campaigns and lead volume grow.',
+        'Start free for 1 month. Pick a plan that fits your stage and upgrade whenever you are ready.',
     },
     contact: {
       eyebrow: 'Contact Us',
       icon: Mail,
       title: 'Get in Touch with Our Team',
       subtitle:
-        'Have questions about Rimjhim AI, custom integrations, or enterprise plans? We are here to help.',
+        'Have a question about campaigns, pricing, or custom setups? Drop us a message and we will get right back.',
     },
     about: {
       eyebrow: 'About Us',
       icon: Building2,
-      title: 'Making AI Marketing Effortless for Every Business',
+      title: 'Making Marketing Simple for Busy Business Owners',
       subtitle:
-        'Rimjhim AI empowers businesses to launch ads, qualify leads, and grow revenue through simple WhatsApp conversations.',
+        'Started in 2024 in Noida, Rimjhim AI helps teams run ads, talk to leads on WhatsApp, and grow without the usual dashboard headache.',
     },
     cookies: {
       eyebrow: 'Cookie Policy',
       icon: Layers,
       title: 'Cookie Policy',
       subtitle:
-        'How Rimjhim AI uses essential cookies and local storage to keep your experience fast and secure.',
+        'A quick look at how we use basic cookies to keep the site fast and remember your preferences.',
     },
   }[page];
 
