@@ -239,57 +239,12 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
       {/* Hero Header */}
       <section
         style={{
-          padding: '124px 24px 52px',
+          padding: '44px 24px 36px',
           background: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)',
           borderBottom: '1px solid #E2E8F0',
         }}
       >
         <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
-          <button
-            type="button"
-            onClick={onBack}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              background: '#FFFFFF',
-              border: '1px solid #E2E8F0',
-              borderRadius: '8px',
-              padding: '8px 14px',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '11.5px',
-              fontWeight: 500,
-              color: '#071430',
-              cursor: 'pointer',
-              marginBottom: '24px',
-            }}
-          >
-            <ArrowLeft size={14} />
-            <span>BACK TO HOME</span>
-          </button>
-
-          <div>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '7px',
-                backgroundColor: '#EFF6FF',
-                border: '1px solid #BFDBFE',
-                borderRadius: '999px',
-                padding: '5px 12px',
-                fontFamily: 'var(--font-mono)',
-                fontSize: '11px',
-                fontWeight: 600,
-                letterSpacing: '0.08em',
-                color: '#0066FF',
-                marginBottom: '14px',
-              }}
-            >
-              <Icon size={13} />
-              <span>{meta.eyebrow}</span>
-            </div>
-          </div>
 
           <h1
             style={{
