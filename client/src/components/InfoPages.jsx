@@ -250,7 +250,7 @@ const PRICING_PLANS = [
 ];
 
 export default function InfoPages({ page, onBack, onBookDemo }) {
-  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', company: '', message: '' });
   const [contactSent, setContactSent] = useState(false);
   const [billingCycle, setBillingCycle] = useState('yearly');
   const [selectedIndustry, setSelectedIndustry] = useState('all');
@@ -897,138 +897,145 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
               style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                gap: '28px',
-                alignItems: 'stretch',
-                maxWidth: '980px',
+                gap: '48px',
+                alignItems: 'center',
+                maxWidth: '1040px',
                 margin: '0 auto',
                 textAlign: 'left',
               }}
             >
-              {/* Left Dark Navy Contact Info Card */}
-              <div
-                style={{
-                  background: 'linear-gradient(155deg, #071430 0%, #0E2556 100%)',
-                  color: '#FFFFFF',
-                  borderRadius: '20px',
-                  padding: '34px 30px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '28px',
-                  boxShadow: '0 20px 44px rgba(7, 20, 48, 0.16)',
-                }}
-              >
-                <div>
-                  <span
-                    style={{
-                      display: 'inline-block',
-                      backgroundColor: 'rgba(0, 212, 255, 0.14)',
-                      border: '1px solid rgba(0, 212, 255, 0.35)',
-                      color: '#38BDF8',
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      padding: '4px 12px',
-                      borderRadius: '999px',
-                      marginBottom: '14px',
-                    }}
-                  >
-                    24-Hour Response Guarantee
-                  </span>
-                  <h2 style={{ fontSize: '24px', fontWeight: 700, color: '#FFFFFF', margin: '0 0 8px' }}>
-                    Let&apos;s Talk Growth
-                  </h2>
-                  <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#CBD5E1', margin: '0 0 26px' }}>
-                    Have questions about campaigns, WhatsApp automation, or custom plans? Reach out directly.
-                  </p>
+              {/* Left Clean Editorial Info Column */}
+              <div>
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '8px',
+                    padding: '5px 12px',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    color: '#071430',
+                    marginBottom: '18px',
+                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                  }}
+                >
+                  <Mail size={13} color="#0066FF" />
+                  <span>Contact</span>
+                </div>
 
-                  <div style={{ display: 'grid', gap: '20px' }}>
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                      <span
-                        style={{
-                          width: '38px',
-                          height: '38px',
-                          borderRadius: '10px',
-                          backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                        }}
+                <h2
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: 'clamp(34px, 4vw, 46px)',
+                    fontWeight: 400,
+                    lineHeight: 1.08,
+                    letterSpacing: '-0.025em',
+                    color: '#071430',
+                    margin: '0 0 14px',
+                  }}
+                >
+                  How can we help <span style={{ color: '#0066FF' }}>you today?</span>
+                </h2>
+
+                <p
+                  style={{
+                    fontSize: '15px',
+                    lineHeight: 1.6,
+                    color: '#475569',
+                    margin: '0 0 30px',
+                    maxWidth: '420px',
+                  }}
+                >
+                  Our dedicated customer support team is just a message or call away.
+                </p>
+
+                <div style={{ display: 'grid', gap: '20px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <span
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '11px',
+                        backgroundColor: '#EFF6FF',
+                        border: '1px solid #DBEAFE',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Mail size={18} color="#0066FF" />
+                    </span>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Email:</div>
+                      <a
+                        href="mailto:officialrimjhim.ai@gmail.com"
+                        style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430', textDecoration: 'none' }}
                       >
-                        <Mail size={17} color="#38BDF8" />
-                      </span>
-                      <div>
-                        <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#94A3B8', marginBottom: '2px' }}>
-                          Email Us
-                        </div>
-                        <a
-                          href="mailto:officialrimjhim.ai@gmail.com"
-                          style={{ fontSize: '14.5px', fontWeight: 500, color: '#FFFFFF', textDecoration: 'none' }}
-                        >
-                          officialrimjhim.ai@gmail.com
-                        </a>
+                        officialrimjhim.ai@gmail.com
+                      </a>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <span
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '11px',
+                        backgroundColor: '#EFF6FF',
+                        border: '1px solid #DBEAFE',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <MessageSquare size={18} color="#0066FF" />
+                    </span>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>WhatsApp Support:</div>
+                      <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>
+                        Mon – Sat, 10:00 AM – 7:00 PM IST
                       </div>
                     </div>
+                  </div>
 
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                      <span
-                        style={{
-                          width: '38px',
-                          height: '38px',
-                          borderRadius: '10px',
-                          backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                        }}
-                      >
-                        <MessageSquare size={17} color="#38BDF8" />
-                      </span>
-                      <div>
-                        <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#94A3B8', marginBottom: '2px' }}>
-                          WhatsApp Support
-                        </div>
-                        <div style={{ fontSize: '14.5px', fontWeight: 500, color: '#FFFFFF' }}>
-                          Mon – Sat, 10:00 AM – 7:00 PM IST
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                      <span
-                        style={{
-                          width: '38px',
-                          height: '38px',
-                          borderRadius: '10px',
-                          backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          flexShrink: 0,
-                        }}
-                      >
-                        <MapPin size={17} color="#38BDF8" />
-                      </span>
-                      <div>
-                        <div style={{ fontSize: '12.5px', fontWeight: 600, color: '#94A3B8', marginBottom: '2px' }}>
-                          Location
-                        </div>
-                        <div style={{ fontSize: '14.5px', fontWeight: 500, color: '#FFFFFF' }}>India</div>
-                      </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <span
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '11px',
+                        backgroundColor: '#EFF6FF',
+                        border: '1px solid #DBEAFE',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <MapPin size={18} color="#0066FF" />
+                    </span>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 500, color: '#64748B' }}>Location:</div>
+                      <div style={{ fontSize: '14.5px', fontWeight: 600, color: '#071430' }}>India</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Right Elevated Form Card */}
+              {/* Right Soft-Bordered Form Card */}
               <div
                 style={{
                   border: '1px solid #E2E8F0',
                   borderRadius: '20px',
-                  padding: '34px 30px',
-                  backgroundColor: '#FFFFFF',
-                  boxShadow: '0 20px 50px rgba(7, 20, 48, 0.07)',
+                  padding: '32px',
+                  backgroundColor: '#F8FAFC',
+                  boxShadow: '0 16px 40px rgba(7, 20, 48, 0.05)',
                 }}
               >
                 {contactSent ? (
@@ -1044,7 +1051,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                       type="button"
                       onClick={() => {
                         setContactSent(false);
-                        setContactForm({ name: '', email: '', phone: '', message: '' });
+                        setContactForm({ name: '', email: '', phone: '', company: '', message: '' });
                       }}
                       style={{
                         background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
@@ -1073,6 +1080,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                             fullName: contactForm.name,
                             phoneNumber: contactForm.phone,
                             workEmail: contactForm.email,
+                            company: contactForm.company,
                             requirements: contactForm.message,
                             sourceCta: 'contact_us_page',
                           }),
@@ -1084,67 +1092,86 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     }}
                     style={{ display: 'grid', gap: '16px' }}
                   >
-                    <div>
-                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
-                        Your Name *
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        placeholder="Rahul Sharma"
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
-                        style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '14px', backgroundColor: '#F8FAFC' }}
-                      />
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
+                          Full Name *
+                        </label>
+                        <input
+                          required
+                          type="text"
+                          placeholder="Rahul Sharma"
+                          value={contactForm.name}
+                          onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                          style={{ width: '100%', padding: '10px 13px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF' }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
+                          Email
+                        </label>
+                        <input
+                          type="email"
+                          placeholder="rahul@company.in"
+                          value={contactForm.email}
+                          onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                          style={{ width: '100%', padding: '10px 13px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF' }}
+                        />
+                      </div>
                     </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
-                        Phone Number *
-                      </label>
-                      <input
-                        required
-                        type="tel"
-                        placeholder="+91 98765 43210"
-                        value={contactForm.phone}
-                        onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
-                        style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '14px', backgroundColor: '#F8FAFC' }}
-                      />
+
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
+                          Phone *
+                        </label>
+                        <input
+                          required
+                          type="tel"
+                          placeholder="+91 98765 43210"
+                          value={contactForm.phone}
+                          onChange={(e) => setContactForm({ ...contactForm, phone: e.target.value })}
+                          style={{ width: '100%', padding: '10px 13px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF' }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
+                          Company
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="Sharma Realty Pvt. Ltd."
+                          value={contactForm.company}
+                          onChange={(e) => setContactForm({ ...contactForm, company: e.target.value })}
+                          style={{ width: '100%', padding: '10px 13px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF' }}
+                        />
+                      </div>
                     </div>
+
                     <div>
                       <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
-                        Email Address (Optional)
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="rahul@company.in"
-                        value={contactForm.email}
-                        onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                        style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '14px', backgroundColor: '#F8FAFC' }}
-                      />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '12.5px', fontWeight: 600, color: '#1E293B', marginBottom: '6px' }}>
-                        How can we help you? *
+                        Message *
                       </label>
                       <textarea
                         required
-                        rows={3}
-                        placeholder="Tell us about your business or marketing goals..."
+                        rows={4}
+                        placeholder="Enter a question, feedback, or how we can help..."
                         value={contactForm.message}
                         onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                        style={{ width: '100%', padding: '11px 14px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '14px', backgroundColor: '#F8FAFC', resize: 'vertical' }}
+                        style={{ width: '100%', padding: '10px 13px', borderRadius: '10px', border: '1px solid #CBD5E1', fontSize: '13.5px', backgroundColor: '#FFFFFF', resize: 'vertical' }}
                       />
                     </div>
                     <button
                       type="submit"
                       style={{
+                        width: '100%',
                         background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
                         color: '#FFFFFF',
                         border: 'none',
                         borderRadius: '10px',
                         padding: '13px 20px',
                         fontFamily: 'var(--font-sans)',
-                        fontSize: '13.5px',
+                        fontSize: '14px',
                         fontWeight: 600,
                         cursor: 'pointer',
                         boxShadow: '0 8px 22px rgba(0, 102, 255, 0.25)',
