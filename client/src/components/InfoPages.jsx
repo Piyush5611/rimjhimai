@@ -610,63 +610,156 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           )}
 
           {page === 'partner' && (
-            <div style={{ display: 'grid', gap: '32px' }}>
+            <div style={{ display: 'grid', gap: '36px', textAlign: 'left' }}>
+              {/* 3-Step Partner Journey Strip */}
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
-                  gap: '24px',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gap: '16px',
+                  backgroundColor: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: '16px',
+                  padding: '20px 24px',
                 }}
               >
-                {PARTNER_TIERS.map((tier) => (
-                  <article
-                    key={tier.title}
-                    style={{
-                      border: '1px solid #E2E8F0',
-                      borderRadius: '16px',
-                      padding: '28px',
-                      backgroundColor: '#FFFFFF',
-                    }}
-                  >
-                    <h2 style={{ fontSize: '20px', fontWeight: 600, color: '#071430', margin: '0 0 10px' }}>
-                      {tier.title}
-                    </h2>
-                    <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#475569', margin: '0 0 16px' }}>
-                      {tier.desc}
-                    </p>
-                    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '8px' }}>
-                      {tier.perks.map((perk) => (
-                        <li
-                          key={perk}
-                          style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', color: '#1E293B' }}
-                        >
-                          <CheckCircle2 size={15} color="#0066FF" />
-                          <span>{perk}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                {[
+                  { step: '01', title: 'Apply in 2 Minutes', desc: 'Share your agency or business profile.' },
+                  { step: '02', title: 'Get Onboarded', desc: 'Access partner dashboard & sales kit.' },
+                  { step: '03', title: 'Earn Recurring Revenue', desc: 'Grow clients & receive monthly payouts.' },
+                ].map((s) => (
+                  <div key={s.step} style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '12px',
+                        fontWeight: 700,
+                        color: '#0066FF',
+                        backgroundColor: '#EFF6FF',
+                        border: '1px solid #DBEAFE',
+                        borderRadius: '8px',
+                        padding: '5px 9px',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {s.step}
+                    </span>
+                    <div>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#071430', marginBottom: '2px' }}>
+                        {s.title}
+                      </div>
+                      <div style={{ fontSize: '12.5px', color: '#64748B', lineHeight: 1.45 }}>{s.desc}</div>
+                    </div>
+                  </div>
                 ))}
               </div>
 
+              {/* Partner Tier Cards */}
               <div
                 style={{
-                  backgroundColor: '#071430',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: '24px',
+                }}
+              >
+                {PARTNER_TIERS.map((tier, idx) => {
+                  const badges = ['Up to 25% Recurring', 'Co-Marketing & API', '20% Referral Payout'];
+                  return (
+                    <article
+                      key={tier.title}
+                      style={{
+                        border: idx === 0 ? '2px solid #0066FF' : '1px solid #E2E8F0',
+                        borderRadius: '20px',
+                        padding: '30px 26px',
+                        background:
+                          idx === 0 ? 'linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 100%)' : '#FFFFFF',
+                        boxShadow:
+                          idx === 0
+                            ? '0 18px 40px rgba(0, 102, 255, 0.10)'
+                            : '0 6px 22px rgba(15, 23, 42, 0.04)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: '22px',
+                      }}
+                    >
+                      <div>
+                        <span
+                          style={{
+                            display: 'inline-block',
+                            backgroundColor: idx === 0 ? '#0066FF' : '#EFF6FF',
+                            color: idx === 0 ? '#FFFFFF' : '#0066FF',
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            padding: '4px 12px',
+                            borderRadius: '999px',
+                            marginBottom: '14px',
+                          }}
+                        >
+                          {badges[idx]}
+                        </span>
+                        <h2 style={{ fontSize: '21px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                          {tier.title}
+                        </h2>
+                        <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#475569', margin: '0 0 18px' }}>
+                          {tier.desc}
+                        </p>
+                        <div style={{ height: '1px', backgroundColor: '#E2E8F0', marginBottom: '16px' }} />
+                        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
+                          {tier.perks.map((perk) => (
+                            <li
+                              key={perk}
+                              style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', fontSize: '13.5px', color: '#1E293B' }}
+                            >
+                              <CheckCircle2 size={15} color="#0066FF" style={{ flexShrink: 0, marginTop: '2px' }} />
+                              <span>{perk}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onBookDemo('book_a_demo')}
+                        style={{
+                          width: '100%',
+                          background: idx === 0 ? 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)' : '#071430',
+                          color: '#FFFFFF',
+                          border: 'none',
+                          borderRadius: '10px',
+                          padding: '12px 16px',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Apply for {tier.title} →
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Partner CTA Banner */}
+              <div
+                style={{
+                  background: 'linear-gradient(135deg, #071430 0%, #0E2556 100%)',
                   color: '#FFFFFF',
-                  borderRadius: '18px',
-                  padding: '32px',
+                  borderRadius: '20px',
+                  padding: '34px 32px',
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: '20px',
+                  boxShadow: '0 20px 44px rgba(7, 20, 48, 0.14)',
                 }}
               >
                 <div>
-                  <h3 style={{ fontSize: '22px', fontWeight: 600, margin: '0 0 6px' }}>
+                  <h3 style={{ fontSize: '23px', fontWeight: 700, margin: '0 0 6px' }}>
                     Ready to partner with Rimjhim AI?
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#CBD5E1', margin: 0 }}>
+                  <p style={{ fontSize: '14.5px', color: '#CBD5E1', margin: 0 }}>
                     Apply today and our partnership team will connect within 24 hours.
                   </p>
                 </div>
@@ -674,18 +767,19 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                   type="button"
                   onClick={() => onBookDemo('book_a_demo')}
                   style={{
-                    backgroundColor: '#0066FF',
+                    background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
                     color: '#FFFFFF',
                     border: 'none',
                     borderRadius: '10px',
-                    padding: '12px 22px',
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '12px',
+                    padding: '13px 24px',
+                    fontFamily: 'var(--font-sans)',
+                    fontSize: '13.5px',
                     fontWeight: 600,
                     cursor: 'pointer',
+                    boxShadow: '0 8px 22px rgba(0, 102, 255, 0.30)',
                   }}
                 >
-                  APPLY AS PARTNER →
+                  Apply as Partner →
                 </button>
               </div>
             </div>
