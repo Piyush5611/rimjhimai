@@ -376,7 +376,10 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
               {/* Social Icons */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {[
-                  { label: 'LinkedIn', src: 'https://cdn.simpleicons.org/linkedin/0A66C2' },
+                  {
+                    label: 'LinkedIn',
+                    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg',
+                  },
                   { label: 'YouTube', src: 'https://cdn.simpleicons.org/youtube/FF0000' },
                   { label: 'X', src: 'https://cdn.simpleicons.org/x/000000' },
                   { label: 'Facebook', src: 'https://cdn.simpleicons.org/facebook/1877F2' },

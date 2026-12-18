@@ -51,9 +51,12 @@ export function EyebrowChipIcon() {
 }
 
 const OFFICIAL_CONNECTOR_LOGOS = {
-  'google-ads': { src: 'https://cdn.simpleicons.org/googleads/4285F4', alt: 'Google Ads' },
+  'google-ads': { src: 'https://www.gstatic.com/images/branding/product/1x/ads_48dp.png', alt: 'Google Ads' },
   'meta-ads': { src: 'https://cdn.simpleicons.org/meta/0081FB', alt: 'Meta Ads' },
-  'linkedin-ads': { src: 'https://cdn.simpleicons.org/linkedin/0A66C2', alt: 'LinkedIn Ads' },
+  'linkedin-ads': {
+    src: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg',
+    alt: 'LinkedIn Ads',
+  },
   whatsapp: { src: 'https://cdn.simpleicons.org/whatsapp/25D366', alt: 'WhatsApp' },
   website: { src: 'https://cdn.simpleicons.org/googlechrome/4285F4', alt: 'Website' },
   'google-analytics': { src: 'https://cdn.simpleicons.org/googleanalytics/E37400', alt: 'Google Analytics' },

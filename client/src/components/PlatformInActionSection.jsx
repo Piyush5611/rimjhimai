@@ -415,7 +415,7 @@ export default function PlatformInActionSection({
                   style={{ display: 'block', objectFit: 'contain' }}
                 />
                 <img
-                  src="https://cdn.simpleicons.org/googleads/4285F4"
+                  src="https://www.gstatic.com/images/branding/product/1x/ads_48dp.png"
                   alt="Google Ads"
                   width={18}
                   height={18}
