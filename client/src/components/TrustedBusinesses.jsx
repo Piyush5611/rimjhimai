@@ -139,7 +139,7 @@ export default function TrustedBusinesses() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: '8px 36px',
+                  padding: '8px 54px',
                   flexShrink: 0,
                 }}
               >
@@ -152,6 +152,17 @@ export default function TrustedBusinesses() {
                     maxWidth: '150px',
                     objectFit: 'contain',
                     display: 'block',
+                    filter: 'grayscale(100%) opacity(0.75)',
+                    transition: 'filter 0.25s ease, transform 0.25s ease',
+                    cursor: 'pointer',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.filter = 'grayscale(0%) opacity(1)';
+                    e.currentTarget.style.transform = 'scale(1.05)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.filter = 'grayscale(100%) opacity(0.75)';
+                    e.currentTarget.style.transform = 'scale(1)';
                   }}
                 />
               </div>
