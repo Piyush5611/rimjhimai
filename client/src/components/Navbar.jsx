@@ -161,7 +161,7 @@ export default function Navbar({ onBookDemo, onToggleInspector }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '34px',
+            gap: '22px',
             position: 'relative',
           }}
           className="desktop-nav"
