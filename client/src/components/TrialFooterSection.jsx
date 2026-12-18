@@ -113,35 +113,35 @@ const FOOTER_COLUMNS = [
   {
     title: 'Product',
     links: [
-      { label: 'Features', href: '#brand-growth' },
+      { label: 'Features', href: '#/solutions' },
       { label: 'Pricing', href: '#/pricing' },
-      { label: 'Integrations', href: '#top' },
-      { label: 'Dashboard', href: '#dashboard' },
+      { label: 'Integrations', href: '#/solutions' },
+      { label: 'Dashboard', href: '#/solutions' },
     ],
   },
   {
     title: 'Solutions',
     links: [
-      { label: 'For Developers', href: '#sales-funnel' },
-      { label: 'For Brokers', href: '#platform-in-action' },
-      { label: 'For Real Estate', href: '#testimonials' },
-      { label: 'For Agencies', href: '#brand-growth' },
+      { label: 'For Developers', href: '#/industries' },
+      { label: 'For Brokers', href: '#/industries' },
+      { label: 'For Real Estate', href: '#/industries' },
+      { label: 'For Agencies', href: '#/become-partner' },
     ],
   },
   {
     title: 'Resources',
     links: [
-      { label: 'AI Samples', href: '#samples' },
-      { label: 'Sales Funnel', href: '#sales-funnel' },
-      { label: 'Case Studies', href: '#testimonials' },
-      { label: 'Platform Demo', href: '#platform-in-action' },
+      { label: 'AI Samples', href: '#/solutions' },
+      { label: 'Sales Funnel', href: '#/solutions' },
+      { label: 'Case Studies', href: '#/industries' },
+      { label: 'Platform Demo', href: '#/contact-us' },
     ],
   },
   {
     title: 'Company',
     links: [
-      { label: 'About Us', href: '#top' },
-      { label: 'Customers', href: '#testimonials' },
+      { label: 'About Us', href: '#/about-us' },
+      { label: 'Customers', href: '#/industries' },
       { label: 'Contact Us', href: '#/contact-us' },
       { label: 'Privacy Policy', href: '#/privacy-policy' },
     ],
@@ -574,7 +574,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
               <a href="#/terms-and-conditions">Terms &amp; Conditions</a>
               <a href="#/privacy-policy">Privacy Policy</a>
-              <a href="#top">Cookie Policy</a>
+              <a href="#/cookie-policy">Cookie Policy</a>
             </div>
           </div>
         </div>

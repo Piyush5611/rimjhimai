@@ -447,6 +447,8 @@ export default function App() {
     if (h === '#/become-partner') return 'partner';
     if (h === '#/pricing') return 'pricing';
     if (h === '#/contact-us') return 'contact';
+    if (h === '#/about-us') return 'about';
+    if (h === '#/cookie-policy') return 'cookies';
     if (h === '' || h === '#' || h === '#top') return 'home';
     return 'not-found';
   };
@@ -521,7 +523,7 @@ export default function App() {
               window.location.hash = '';
             }}
           />
-        ) : ['solutions', 'industries', 'partner', 'pricing', 'contact'].includes(route) ? (
+        ) : ['solutions', 'industries', 'partner', 'pricing', 'contact', 'about', 'cookies'].includes(route) ? (
           <InfoPages
             page={route}
             onBack={() => {

@@ -287,11 +287,25 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
         'Start with a 1-month free trial. Upgrade anytime as your campaigns and lead volume grow.',
     },
     contact: {
-      eyebrow: 'CONTACT US',
+      eyebrow: 'Contact Us',
       icon: Mail,
       title: 'Get in Touch with Our Team',
       subtitle:
         'Have questions about Rimjhim AI, custom integrations, or enterprise plans? We are here to help.',
+    },
+    about: {
+      eyebrow: 'About Us',
+      icon: Building2,
+      title: 'Making AI Marketing Effortless for Every Business',
+      subtitle:
+        'Rimjhim AI empowers businesses to launch ads, qualify leads, and grow revenue through simple WhatsApp conversations.',
+    },
+    cookies: {
+      eyebrow: 'Cookie Policy',
+      icon: Layers,
+      title: 'Cookie Policy',
+      subtitle:
+        'How Rimjhim AI uses essential cookies and local storage to keep your experience fast and secure.',
     },
   }[page];
 
@@ -803,6 +817,48 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     </article>
                   );
                 })}
+              </div>
+            </div>
+          )}
+
+          {page === 'about' && (
+            <div style={{ display: 'grid', gap: '24px', maxWidth: '820px', margin: '0 auto', textAlign: 'left' }}>
+              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                  Our Mission
+                </h2>
+                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
+                  Traditional ad managers and CRM tools are built for specialists, not busy business owners. Rimjhim AI brings Google Ads, Meta Ads, lead management, and automated reporting into a single WhatsApp-first AI assistant so any business can scale faster.
+                </p>
+              </div>
+              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                  Built in India, Built for Growth
+                </h2>
+                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
+                  From real estate developers and e-commerce brands to agencies and local businesses, our platform helps teams capture every lead and convert conversations into customers.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {page === 'cookies' && (
+            <div style={{ display: 'grid', gap: '20px', maxWidth: '820px', margin: '0 auto', textAlign: 'left' }}>
+              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
+                <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
+                  1. Essential Cookies
+                </h2>
+                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
+                  We use essential cookies and browser storage to remember your session preferences, keep navigation smooth, and ensure platform security.
+                </p>
+              </div>
+              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
+                <h2 style={{ fontSize: '19px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
+                  2. Analytics & Performance
+                </h2>
+                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
+                  We may use anonymized analytics to understand page performance and improve your experience. You can clear or disable cookies anytime in your browser settings.
+                </p>
               </div>
             </div>
           )}
