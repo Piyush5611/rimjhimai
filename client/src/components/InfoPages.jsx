@@ -552,12 +552,12 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                 </div>
               </div>
 
-              {/* 4-Column Pricing Grid */}
+              {/* Pricing Cards Grid */}
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(245px, 1fr))',
-                  gap: '20px',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                  gap: '22px',
                   alignItems: 'stretch',
                 }}
               >
@@ -570,59 +570,67 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                     <article
                       key={plan.name}
                       style={{
+                        position: 'relative',
                         border: plan.popular ? '2px solid #0066FF' : '1px solid #E2E8F0',
-                        borderRadius: '18px',
-                        padding: '28px 24px',
-                        backgroundColor: plan.popular ? '#F8FBFF' : '#FFFFFF',
+                        borderRadius: '20px',
+                        padding: '32px 24px 26px',
+                        background: plan.popular
+                          ? 'linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 100%)'
+                          : '#FFFFFF',
                         boxShadow: plan.popular
-                          ? '0 16px 38px rgba(0, 102, 255, 0.12)'
-                          : '0 4px 18px rgba(15, 23, 42, 0.03)',
+                          ? '0 20px 44px rgba(0, 102, 255, 0.14)'
+                          : '0 6px 22px rgba(15, 23, 42, 0.04)',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
                         gap: '22px',
                       }}
                     >
+                      {plan.popular && (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '-13px',
+                            left: '50%',
+                            transform: 'translateX(-50%)',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            background: 'linear-gradient(90deg, #0057FF 0%, #00A3FF 100%)',
+                            color: '#FFFFFF',
+                            fontFamily: 'var(--font-sans)',
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            padding: '4px 14px',
+                            borderRadius: '999px',
+                            boxShadow: '0 6px 16px rgba(0, 102, 255, 0.28)',
+                            whiteSpace: 'nowrap',
+                          }}
+                        >
+                          <Sparkles size={11} /> Most Popular
+                        </span>
+                      )}
                       <div>
-                        <div style={{ minHeight: '28px', marginBottom: '6px' }}>
-                          {plan.popular && (
-                            <span
-                              style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                                backgroundColor: '#0066FF',
-                                color: '#FFFFFF',
-                                fontFamily: 'var(--font-mono)',
-                                fontSize: '10px',
-                                fontWeight: 600,
-                                padding: '4px 10px',
-                                borderRadius: '999px',
-                              }}
-                            >
-                              <Sparkles size={11} /> MOST POPULAR
-                            </span>
-                          )}
-                        </div>
-                        <h2 style={{ fontSize: '21px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
+                        <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 8px' }}>
                           {plan.name}
                         </h2>
-                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '10px' }}>
-                          <span style={{ fontSize: '32px', fontWeight: 700, color: '#071430' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '5px', marginBottom: '10px' }}>
+                          <span style={{ fontSize: '34px', fontWeight: 700, color: '#071430', letterSpacing: '-0.02em' }}>
                             {computedPrice}
                           </span>
                           {plan.monthly !== null && (
-                            <span style={{ fontSize: '13px', color: '#64748B' }}>/month</span>
+                            <span style={{ fontSize: '13px', color: '#64748B', fontWeight: 500 }}>/month</span>
                           )}
                         </div>
                         <p style={{ fontSize: '13px', lineHeight: 1.55, color: '#475569', margin: '0 0 18px' }}>
                           {plan.desc}
                         </p>
+                        <div style={{ height: '1px', backgroundColor: '#E2E8F0', marginBottom: '18px' }} />
                         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '10px' }}>
                           {plan.features.map((feat) => (
                             <li
                               key={feat}
-                              style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '13px', color: '#1E293B' }}
+                              style={{ display: 'flex', alignItems: 'flex-start', gap: '9px', fontSize: '13px', color: '#1E293B', lineHeight: 1.45 }}
                             >
                               <CheckCircle2 size={15} color="#0066FF" style={{ flexShrink: 0, marginTop: '2px' }} />
                               <span>{feat}</span>
@@ -642,18 +650,21 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                         }}
                         style={{
                           width: '100%',
-                          backgroundColor: plan.popular ? '#0066FF' : '#071430',
+                          background: plan.popular
+                            ? 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)'
+                            : '#071430',
                           color: '#FFFFFF',
                           border: 'none',
                           borderRadius: '10px',
                           padding: '12px 16px',
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '11.5px',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '13px',
                           fontWeight: 600,
                           cursor: 'pointer',
+                          boxShadow: plan.popular ? '0 8px 20px rgba(0, 102, 255, 0.24)' : 'none',
                         }}
                       >
-                        {plan.monthly === null ? 'CONTACT SALES' : 'START FREE TRIAL →'}
+                        {plan.monthly === null ? 'Contact Sales' : 'Start Free Trial →'}
                       </button>
                     </article>
                   );
