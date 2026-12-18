@@ -584,6 +584,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
                         flexDirection: 'column',
                         justifyContent: 'space-between',
                         gap: '22px',
+                        textAlign: 'left',
                       }}
                     >
                       {plan.popular && (
