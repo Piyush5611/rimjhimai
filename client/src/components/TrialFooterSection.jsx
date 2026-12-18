@@ -317,8 +317,8 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
             className="footer-main-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: '1.35fr 0.85fr 0.85fr 0.85fr 0.85fr 1.45fr',
-              gap: '28px',
+              gridTemplateColumns: '1.4fr 1fr 1fr 1fr 1.55fr',
+              gap: '40px',
               alignItems: 'start',
             }}
           >
