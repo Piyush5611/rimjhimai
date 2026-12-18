@@ -85,7 +85,7 @@ export default function TrustedBusinesses() {
 
   return (
     <section
-      aria-label="Trusted by Growing Real Estate Businesses"
+      aria-label="Built for Businesses. Trusted by Many."
       style={{
         width: '100%',
         background:
@@ -115,7 +115,7 @@ export default function TrustedBusinesses() {
             letterSpacing: '0.08em',
           }}
         >
-          Trusted by Growing Real Estate Businesses
+          Built for Businesses. Trusted by Many
         </p>
       </div>
 
@@ -130,7 +130,7 @@ export default function TrustedBusinesses() {
             'linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%)',
         }}
       >
-          <div className="trusted-marquee-track">
+        <div className="trusted-marquee-track">
           {[...CLIENT_LOGOS, ...CLIENT_LOGOS].map((logo, idx) => (
             <React.Fragment key={`${logo.alt}-${idx}`}>
               <div
