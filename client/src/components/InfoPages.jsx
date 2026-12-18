@@ -970,22 +970,221 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           )}
 
           {page === 'about' && (
-            <div style={{ display: 'grid', gap: '24px', maxWidth: '820px', margin: '0 auto', textAlign: 'left' }}>
-              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
-                  Our Mission
-                </h2>
-                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
-                  Traditional ad managers and CRM tools are built for specialists, not busy business owners. Rimjhim AI brings Google Ads, Meta Ads, lead management, and automated reporting into a single WhatsApp-first AI assistant so any business can scale faster.
-                </p>
+            <div style={{ display: 'grid', gap: '36px', maxWidth: '1040px', margin: '0 auto', textAlign: 'left' }}>
+              {/* Top Stats / Founded in 2024 Strip */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                  gap: '16px',
+                }}
+              >
+                {[
+                  { value: '2024', label: 'Founded in Noida, India' },
+                  { value: '10,000+', label: 'Campaigns & Workflows Automated' },
+                  { value: '24/7', label: 'WhatsApp-First AI Assistant' },
+                  { value: '3X', label: 'Average Lead Conversion Lift' },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    style={{
+                      background: 'linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 100%)',
+                      border: '1px solid #DCE7F7',
+                      borderRadius: '16px',
+                      padding: '22px 20px',
+                      boxShadow: '0 4px 16px rgba(7, 20, 48, 0.04)',
+                    }}
+                  >
+                    <div style={{ fontSize: '28px', fontWeight: 700, color: '#0066FF', marginBottom: '4px' }}>
+                      {stat.value}
+                    </div>
+                    <div style={{ fontSize: '13px', fontWeight: 500, color: '#475569' }}>{stat.label}</div>
+                  </div>
+                ))}
               </div>
-              <div style={{ border: '1px solid #E2E8F0', borderRadius: '16px', padding: '28px', backgroundColor: '#FFFFFF' }}>
-                <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
-                  Built in India, Built for Growth
+
+              {/* Our Story (2024) & Mission */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: '24px',
+                }}
+              >
+                <div
+                  style={{
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '18px',
+                    padding: '30px',
+                    backgroundColor: '#FFFFFF',
+                    boxShadow: '0 6px 22px rgba(15, 23, 42, 0.04)',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      backgroundColor: '#EFF6FF',
+                      color: '#0066FF',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      padding: '4px 12px',
+                      borderRadius: '999px',
+                      marginBottom: '12px',
+                    }}
+                  >
+                    Our Story • Est. 2024
+                  </span>
+                  <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                    Why We Started Rimjhim AI
+                  </h2>
+                  <p style={{ fontSize: '14.5px', lineHeight: 1.72, color: '#475569', margin: 0 }}>
+                    Founded in <strong>2024</strong> in Noida, India, Rimjhim AI was born out of a simple observation: business owners spend too much time struggling with complicated ad managers, scattered spreadsheets, and missed customer enquiries. We set out to replace complex dashboards with an intelligent AI marketing partner that works right inside WhatsApp.
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '18px',
+                    padding: '30px',
+                    backgroundColor: '#FFFFFF',
+                    boxShadow: '0 6px 22px rgba(15, 23, 42, 0.04)',
+                  }}
+                >
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      backgroundColor: '#EFF6FF',
+                      color: '#0066FF',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      padding: '4px 12px',
+                      borderRadius: '999px',
+                      marginBottom: '12px',
+                    }}
+                  >
+                    Our Mission
+                  </span>
+                  <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#071430', margin: '0 0 10px' }}>
+                    One AI Platform for Every Business
+                  </h2>
+                  <p style={{ fontSize: '14.5px', lineHeight: 1.72, color: '#475569', margin: 0 }}>
+                    Our mission is to empower real estate developers, e-commerce brands, agencies, and growing businesses across India and beyond to launch Google &amp; Meta Ads, qualify leads 24/7, and track real-time ROI — all through simple conversations without needing a large marketing team.
+                  </p>
+                </div>
+              </div>
+
+              {/* Core Values */}
+              <div>
+                <h2
+                  style={{
+                    fontFamily: 'var(--font-serif)',
+                    fontSize: '30px',
+                    fontWeight: 400,
+                    color: '#071430',
+                    margin: '0 0 18px',
+                  }}
+                >
+                  What Drives Us
                 </h2>
-                <p style={{ fontSize: '14.5px', lineHeight: 1.7, color: '#475569', margin: 0 }}>
-                  From real estate developers and e-commerce brands to agencies and local businesses, our platform helps teams capture every lead and convert conversations into customers.
-                </p>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: '18px',
+                  }}
+                >
+                  {[
+                    {
+                      title: 'Simplicity First',
+                      desc: 'No steep learning curves. Tell Rimjhim AI your goal and launch campaigns in minutes.',
+                    },
+                    {
+                      title: 'WhatsApp-Native',
+                      desc: 'Manage ads, receive daily reports, and qualify leads where your team already chats.',
+                    },
+                    {
+                      title: 'Transparent ROI',
+                      desc: 'Every rupee spent is tracked from ad click to lead conversion in real time.',
+                    },
+                    {
+                      title: 'Built for Growth',
+                      desc: 'Engineered to scale from your first campaign to 50,000+ monthly leads effortlessly.',
+                    },
+                  ].map((val) => (
+                    <div
+                      key={val.title}
+                      style={{
+                        backgroundColor: '#F8FAFC',
+                        border: '1px solid #E2E8F0',
+                        borderRadius: '14px',
+                        padding: '22px',
+                      }}
+                    >
+                      <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#071430', margin: '0 0 6px' }}>
+                        {val.title}
+                      </h3>
+                      <p style={{ fontSize: '13.5px', lineHeight: 1.6, color: '#475569', margin: 0 }}>{val.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom CTA */}
+              <div
+                style={{
+                  background: 'linear-gradient(135deg, #071430 0%, #0E2556 100%)',
+                  color: '#FFFFFF',
+                  borderRadius: '20px',
+                  padding: '32px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '20px',
+                }}
+              >
+                <div>
+                  <h3 style={{ fontSize: '22px', fontWeight: 700, margin: '0 0 6px' }}>
+                    Want to see Rimjhim AI in action?
+                  </h3>
+                  <p style={{ fontSize: '14px', color: '#CBD5E1', margin: 0 }}>
+                    Start your 1-month free trial or connect with our team in Noida.
+                  </p>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+                  <a
+                    href="https://app.rimjhimai.kalaakchar.in/register"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      background: 'linear-gradient(90deg, #0057FF 0%, #0088FF 100%)',
+                      color: '#FFFFFF',
+                      borderRadius: '10px',
+                      padding: '12px 20px',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Start Free Trial →
+                  </a>
+                  <a
+                    href="#/contact-us"
+                    style={{
+                      backgroundColor: 'rgba(255, 255, 255, 0.10)',
+                      color: '#FFFFFF',
+                      border: '1px solid rgba(255, 255, 255, 0.28)',
+                      borderRadius: '10px',
+                      padding: '12px 20px',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Contact Us
+                  </a>
+                </div>
               </div>
             </div>
           )}
