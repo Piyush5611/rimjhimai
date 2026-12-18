@@ -244,7 +244,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           borderBottom: '1px solid #E2E8F0',
         }}
       >
-        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto', textAlign: 'center' }}>
 
           <h1
             style={{
@@ -266,7 +266,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
               lineHeight: 1.6,
               color: '#475569',
               maxWidth: '680px',
-              margin: 0,
+              margin: '0 auto',
             }}
           >
             {meta.subtitle}
@@ -276,7 +276,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
 
       {/* Page Body */}
       <section style={{ padding: '56px 24px 92px' }}>
-        <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '1120px', margin: '0 auto', textAlign: 'center' }}>
           {page === 'solutions' && (
             <div
               style={{
