@@ -386,7 +386,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
       {/* Page Body */}
       <section
         style={{
-          padding: page === 'contact' ? '40px 24px 56px' : '56px 24px 92px',
+          padding: page === 'contact' ? '36px 24px 48px' : '48px 24px 48px',
           minHeight: page === 'contact' ? 'calc(100vh - 140px)' : undefined,
           display: page === 'contact' ? 'flex' : undefined,
           alignItems: page === 'contact' ? 'center' : undefined,

@@ -167,7 +167,7 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
         aria-label="Start Your Free Trial Today"
         className="section-pad"
         style={{
-          padding: '64px 24px 24px',
+          padding: '24px 24px 24px',
         }}
       >
         <div
