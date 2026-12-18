@@ -156,24 +156,7 @@ export default function SalesFunnelSection({
               gap: '8px',
             }}
           >
-            {['Reach More People', 'Faster Follow-ups', '24/7 AI Support'].map((stat) => (
-              <span
-                key={stat}
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
-                  fontWeight: 500,
-                  letterSpacing: '0.04em',
-                  color: '#0F275C',
-                  backgroundColor: '#F2F8FF',
-                  border: '1px solid #D3E6FC',
-                  borderRadius: '999px',
-                  padding: '5px 11px',
-                }}
-              >
-                {stat}
-              </span>
-            ))}
+            {null}
           </div>
         </div>
 
