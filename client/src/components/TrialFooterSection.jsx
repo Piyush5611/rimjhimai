@@ -376,29 +376,32 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
               {/* Social Icons */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {[
-                  { label: 'LinkedIn', glyph: 'in' },
-                  { label: 'YouTube', glyph: '▶' },
-                  { label: 'X', glyph: '𝕏' },
-                  { label: 'Facebook', glyph: 'f' },
+                  { label: 'LinkedIn', src: 'https://cdn.simpleicons.org/linkedin/0A66C2' },
+                  { label: 'YouTube', src: 'https://cdn.simpleicons.org/youtube/FF0000' },
+                  { label: 'X', src: 'https://cdn.simpleicons.org/x/000000' },
+                  { label: 'Facebook', src: 'https://cdn.simpleicons.org/facebook/1877F2' },
                 ].map((social) => (
                   <a
                     key={social.label}
                     href="#top"
                     aria-label={social.label}
                     style={{
-                      width: '28px',
-                      height: '28px',
+                      width: '32px',
+                      height: '32px',
                       borderRadius: '999px',
-                      backgroundColor: '#EEF0F8',
-                      color: '#475569',
+                      backgroundColor: '#FFFFFF',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: '11px',
-                      fontWeight: 700,
                     }}
                   >
-                    {social.glyph}
+                    <img
+                      src={social.src}
+                      alt={social.label}
+                      width={15}
+                      height={15}
+                      style={{ display: 'block', objectFit: 'contain' }}
+                    />
                   </a>
                 ))}
               </div>

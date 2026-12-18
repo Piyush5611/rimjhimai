@@ -364,10 +364,12 @@ export default function PlatformInActionSection({
                 <div
                   style={{
                     position: 'absolute',
-                    left: '10px',
-                    bottom: '10px',
+                    left: '16px',
+                    right: '16px',
+                    bottom: '12px',
                     color: '#FFFFFF',
                     textAlign: 'left',
+                    zIndex: 2,
                   }}
                 >
                   <div style={{ fontSize: '9.5px', opacity: 0.9, fontWeight: 500 }}>Premium</div>
@@ -397,7 +399,36 @@ export default function PlatformInActionSection({
                 </div>
               </div>
 
-              <AdPlatformIcons />
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '14px',
+                }}
+              >
+                <img
+                  src="https://cdn.simpleicons.org/meta/0081FB"
+                  alt="Meta Ads"
+                  width={18}
+                  height={18}
+                  style={{ display: 'block', objectFit: 'contain' }}
+                />
+                <img
+                  src="https://cdn.simpleicons.org/googleads/4285F4"
+                  alt="Google Ads"
+                  width={18}
+                  height={18}
+                  style={{ display: 'block', objectFit: 'contain' }}
+                />
+                <img
+                  src="https://cdn.simpleicons.org/instagram/E4405F"
+                  alt="Instagram"
+                  width={18}
+                  height={18}
+                  style={{ display: 'block', objectFit: 'contain' }}
+                />
+              </div>
               <div
                 style={{
                   textAlign: 'center',
