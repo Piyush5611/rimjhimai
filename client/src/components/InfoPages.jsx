@@ -314,16 +314,17 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
 
   return (
     <div style={{ backgroundColor: '#FFFFFF', minHeight: '80vh' }}>
-      {/* Hero Header */}
-      <section
-        style={{
-          position: 'relative',
-          overflow: 'hidden',
-          padding: '56px 24px 48px',
-          background: 'linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%)',
-          borderBottom: '1px solid #E2E8F0',
-        }}
-      >
+      {/* Hero Header (hidden on Contact page since Contact has its own split hero) */}
+      {page !== 'contact' && (
+        <section
+          style={{
+            position: 'relative',
+            overflow: 'hidden',
+            padding: '56px 24px 48px',
+            background: 'linear-gradient(180deg, #F4F8FF 0%, #FFFFFF 100%)',
+            borderBottom: '1px solid #E2E8F0',
+          }}
+        >
         <div
           aria-hidden="true"
           style={{
@@ -380,6 +381,7 @@ export default function InfoPages({ page, onBack, onBookDemo }) {
           </p>
         </div>
       </section>
+      )}
 
       {/* Page Body */}
       <section style={{ padding: '56px 24px 92px' }}>
