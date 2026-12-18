@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   Calendar,
+  ChevronRight,
   Send,
   Zap,
 } from 'lucide-react';
@@ -152,6 +153,8 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
   const [submitting, setSubmitting] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
   const [statusError, setStatusError] = useState('');
+
+  const [openFooterCol, setOpenFooterCol] = useState(null);
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -402,44 +405,69 @@ export default function TrialFooterSection({ onStartTrial, onBookDemo }) {
             </div>
 
             {/* 4 Link Columns */}
-            {FOOTER_COLUMNS.map((col) => (
-              <div key={col.title}>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-sans)',
-                    fontSize: '13px',
-                    fontWeight: 700,
-                    color: '#FFFFFF',
-                    marginBottom: '14px',
-                  }}
-                >
-                  {col.title}
+            {FOOTER_COLUMNS.map((col) => {
+              const isColOpen = openFooterCol === col.title;
+              return (
+                <div key={col.title} className="footer-col-wrap">
+                  <button
+                    type="button"
+                    className="footer-col-trigger"
+                    onClick={() => setOpenFooterCol(isColOpen ? null : col.title)}
+                    style={{
+                      width: '100%',
+                      background: 'transparent',
+                      border: 'none',
+                      padding: 0,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      fontFamily: 'var(--font-sans)',
+                      fontSize: '13.5px',
+                      fontWeight: 700,
+                      color: '#FFFFFF',
+                      marginBottom: '14px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                  >
+                    <span>{col.title}</span>
+                    <ChevronRight
+                      size={16}
+                      className="footer-col-chevron"
+                      style={{
+                        color: '#CBD5E1',
+                        transform: isColOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
+                  </button>
+                  <ul
+                    className={`footer-col-links${isColOpen ? ' is-open' : ''}`}
+                    style={{
+                      listStyle: 'none',
+                      margin: 0,
+                      padding: 0,
+                      display: 'grid',
+                      gap: '10px',
+                    }}
+                  >
+                    {col.links.map((link) => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          style={{
+                            fontSize: '12.5px',
+                            color: '#94A3B8',
+                          }}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul
-                  style={{
-                    listStyle: 'none',
-                    margin: 0,
-                    padding: 0,
-                    display: 'grid',
-                    gap: '10px',
-                  }}
-                >
-                  {col.links.map((link) => (
-                    <li key={link.label}>
-                      <a
-                        href={link.href}
-                        style={{
-                          fontSize: '12.5px',
-                          color: '#94A3B8',
-                        }}
-                      >
-                        {link.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+              );
+            })}
 
             {/* Newsletter Column */}
             <div>

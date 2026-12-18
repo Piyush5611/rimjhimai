@@ -280,7 +280,8 @@ a {
 }
 
 /* Tablet & Mobile Nav / Diagram Breakpoint (<= 880px) */
-.mobile-bottom-nav {
+.mobile-bottom-nav,
+.footer-col-chevron {
   display: none;
 }
 
@@ -303,8 +304,30 @@ a {
   }
 
   .footer-main-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 32px 24px !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .footer-col-wrap {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 12px 0;
+  }
+
+  .footer-col-trigger {
+    margin-bottom: 0 !important;
+  }
+
+  .footer-col-chevron {
+    display: inline-flex !important;
+  }
+
+  .footer-col-links {
+    display: none !important;
+    padding-top: 12px !important;
+  }
+
+  .footer-col-links.is-open {
+    display: grid !important;
   }
 
   .footer-main-grid > div:first-child,
